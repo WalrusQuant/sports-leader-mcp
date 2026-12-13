@@ -22,3 +22,13 @@ test("published league, sport, and tool counts match the code", () => {
   }
   assert.ok(read("README.md").includes(`**${tools} tools`), `README tool count should be ${tools}`);
 });
+
+test("gotchas self-hosting link is relative to each copy", () => {
+  const canonical = readFileSync(join(ROOT, "references/gotchas.md"), "utf8");
+  const docsCopy = readFileSync(join(ROOT, "docs/reference/gotchas.md"), "utf8");
+  const fromReferences = "](../docs/self-hosting.md)";
+  const fromDocs = "](../self-hosting.md)";
+  assert.equal(canonical.split(fromReferences).length, 2);
+  assert.equal(docsCopy.split(fromDocs).length, 2);
+  assert.equal(canonical.replace(fromReferences, fromDocs), docsCopy);
+});
