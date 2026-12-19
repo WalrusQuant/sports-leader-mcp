@@ -1,5 +1,5 @@
 /**
- * Backward compatibility: an unmodified MCP TypeScript SDK 1.29 client (the
+ * Backward compatibility: an unmodified MCP TypeScript SDK 1.32 client (the
  * 2025-11-25 era, what existing connectors such as Rocky's speak) against the
  * v2 server, over the real Express HTTP app and over stdio. Also raw
  * initialize requests for the older 2025-06-18 / 2025-03-26 / 2024-11-05
@@ -46,7 +46,7 @@ async function v1Http() {
   return { client, transport };
 }
 
-test("SDK 1.29 client over HTTP: handshake, 21 tools in order, stateless", async () => {
+test("SDK 1.32 client over HTTP: handshake, 21 tools in order, stateless", async () => {
   const { client, transport } = await v1Http();
   assert.equal(transport.protocolVersion, "2025-11-25");
   assert.equal(transport.sessionId, undefined, "no Mcp-Session-Id is issued");
@@ -57,7 +57,7 @@ test("SDK 1.29 client over HTTP: handshake, 21 tools in order, stateless", async
   await client.close();
 });
 
-test("SDK 1.29 client over HTTP: schema-validated tool call, resource links, template read, prompts", async () => {
+test("SDK 1.32 client over HTTP: schema-validated tool call, resource links, template read, prompts", async () => {
   const { client } = await v1Http();
   await client.listTools(); // primes the v1 client's Ajv output validators
   apiCache.clear();
@@ -82,10 +82,10 @@ test("SDK 1.29 client over HTTP: schema-validated tool call, resource links, tem
   await client.close();
 });
 
-test("SDK 1.29 client over HTTP: dropping the connection aborts the in-flight ESPN fetch", async () => {
+test("SDK 1.32 client over HTTP: dropping the connection aborts the in-flight ESPN fetch", async () => {
   // On stateless legacy serving a 2025-era `notifications/cancelled` arrives as
   // a separate POST at a fresh instance, so it cannot reach the running call
-  // (the SDK 1.29 client also keeps the call's SSE stream open after a
+  // (the SDK 1.32 client also keeps the call's SSE stream open after a
   // cancel). What does propagate is the HTTP exchange closing: the request's
   // cancel signal fires and the ESPN fetch is aborted rather than left to the
   // 30 s timeout and retries.
@@ -190,7 +190,7 @@ test("real entry point over HTTP (PORT set): per-IP rate limit still applies", a
   }
 });
 
-test("SDK 1.29 client over stdio (spawned dist/index.js): 2025 handshake still served", async () => {
+test("SDK 1.32 client over stdio (spawned dist/index.js): 2025 handshake still served", async () => {
   const client = new V1Client({ name: "rocky-like-v1", version: "1.29.0" });
   await client.connect(new V1StdioTransport({ command: process.execPath, args: [INDEX], stderr: "pipe" }));
   assert.equal(client.getServerVersion()?.name, "sports-leader-mcp");
