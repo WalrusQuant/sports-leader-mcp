@@ -45,6 +45,7 @@ import {
 import {
   buildGolfEvents,
   gammaGolfCurrent,
+  golfEventTour,
   golfHits,
   golfSlugKind,
   golfTourOf,
@@ -220,21 +221,25 @@ export async function getFieldKalshiMarkets(args: {
     if (args.includeBook) await attachBooks(events.flatMap((event) => event.markets));
     return { league: args.league.league, market, fetchedAt, averaged: false, pricesNote: FIELD_PRICES_NOTE, events };
   }
-  const events = buildGolfEvents(rows).filter((event) => {
-    if (date && event.scheduledDate && event.scheduledDate !== date) return false;
-    if (args.team && !golfHits(event, args.team)) return false;
-    return true;
+  const events = buildGolfEvents(rows).flatMap((event) => {
+    if (date && event.scheduledDate && event.scheduledDate !== date) return [];
+    if (!args.team) return [event];
+    if (!golfHits(event, args.team)) return [];
+    if (personHits(event.tournament ?? "", args.team)) return [event];
+    const markets = event.markets.filter((market) => anyPersonHits([market.name, market.title, market.outcome], args.team ?? ""));
+    return markets.length ? [{ ...event, markets }] : [];
   });
   if (args.includeBook) await attachBooks(events.flatMap((event) => event.markets));
   return { league: args.league.league, market, fetchedAt, averaged: false, pricesNote: FIELD_PRICES_NOTE, events };
 }
 
-async function fetchGammaEvents(seriesId: string): Promise<GammaEvent[]> {
-  if (!seriesId) return [];
+async function fetchGammaEvents(seriesId: string, tagId?: string): Promise<GammaEvent[]> {
+  if (!seriesId && !tagId) return [];
   const events: GammaEvent[] = [];
   for (let page = 0; page < 4; page++) {
     const url = new URL(`${GAMMA_ORIGIN}/events`);
-    url.searchParams.set("series_id", seriesId);
+    if (seriesId) url.searchParams.set("series_id", seriesId);
+    else if (tagId) url.searchParams.set("tag_id", tagId);
     url.searchParams.set("active", "true");
     url.searchParams.set("closed", "false");
     url.searchParams.set("limit", "100");
@@ -245,6 +250,14 @@ async function fetchGammaEvents(seriesId: string): Promise<GammaEvent[]> {
     if (batch.length < 100) break;
   }
   return events;
+}
+
+async function fetchGammaLeagueEvents(league: LeagueMarketConfig): Promise<GammaEvent[]> {
+  if (league.gammaSeriesId) return fetchGammaEvents(league.gammaSeriesId);
+  if (!league.gammaTagId) return [];
+  const events = await fetchGammaEvents("", league.gammaTagId);
+  if (leagueKind(league) !== "tgl") return events;
+  return events.filter((event) => String(event.slug ?? "").toLowerCase().startsWith("tgl-") && !isLivText(event.slug) && !isLivText(event.title));
 }
 
 async function gammaEventDetail(slug: string): Promise<GammaEvent> {
@@ -343,6 +356,11 @@ function filterGammaField(events: GammaEvent[], league: LeagueMarketConfig, date
       if (date) return gammaEventOnDate(event, date) || (event.eventDate ?? "").startsWith(date.slice(0, 7));
       return gammaGolfCurrent(event, now);
     }
+    if (kind === "tgl") {
+      if (!String(event.slug ?? "").toLowerCase().startsWith("tgl-")) return false;
+      if (date) return gammaEventOnDate(event, date) || datesNear(event.eventDate, date) || (event.startTime ? utcDate(event.startTime) === date : false);
+      return gammaGolfCurrent(event, now);
+    }
     if (kind === "fight") {
       if (!isGammaFightSlug(league.gammaSport, event.slug)) return false;
       if (date) return gammaEventOnDate(event, date) || datesNear(event.eventDate, date) || (event.startTime ? utcDate(event.startTime) === date : false);
@@ -360,11 +378,12 @@ function gammaHitsTeam(event: GammaEvent, query: string): boolean {
   return anyPersonHits(names, query);
 }
 
-async function fetchUsEvents(seriesId: string): Promise<Record<string, unknown>[]> {
+async function fetchUsEvents(seriesId: string, tagSlug?: string): Promise<Record<string, unknown>[]> {
   const events: Record<string, unknown>[] = [];
   for (let page = 0; page < 6; page++) {
     const url = new URL(`${US_ORIGIN}/events`);
-    url.searchParams.set("series_id", seriesId);
+    if (seriesId) url.searchParams.set("series_id", seriesId);
+    if (tagSlug) url.searchParams.set("tag_slug", tagSlug);
     url.searchParams.set("closed", "false");
     url.searchParams.set("limit", "100");
     url.searchParams.set("offset", String(page * 100));
@@ -423,15 +442,39 @@ function usMarketSlug(event: Record<string, unknown>): string | null {
   return hit ? String(hit.slug) : null;
 }
 
+function uniqueMatchedBy(values: Array<string | undefined | null>): string {
+  return [...new Set(values.filter((value): value is string => Boolean(value)))].join("; ");
+}
+
 async function listUsGolf(league: LeagueMarketConfig): Promise<Record<string, unknown>[]> {
   const sports = await usSports();
   const wanted = league.league;
-  const series = sports.filter((sport) => golfTourOf({ sport: String(sport.sport ?? ""), image: String(sport.image ?? "") }) === wanted);
+  const series = sports.filter((sport) => golfTourOf({
+    sport: String(sport.sport ?? ""),
+    image: String(sport.image ?? ""),
+    series: String(sport.series ?? ""),
+  }) === wanted);
   const events: Record<string, unknown>[] = [];
+  const seen = new Set<string>();
+  const take = (event: Record<string, unknown>) => {
+    const slug = String(event.slug ?? "");
+    if (slug && seen.has(slug)) return;
+    if (slug) seen.add(slug);
+    events.push(event);
+  };
   for (const sport of series) {
     const id = String(sport.series ?? "");
     if (!id) continue;
-    events.push(...(await fetchUsEvents(id)));
+    try {
+      for (const event of await fetchUsEvents(id)) take(event);
+    } catch (err) {
+      if (!(err instanceof UpstreamError && err.status === 404)) throw err;
+    }
+  }
+  // Some PGA series, including the 2027 Masters (`masttour`), ship with an empty image.
+  // The golf tag lists those `pga-` events. LIV is dropped by tour classification.
+  for (const event of await fetchUsEvents("", "golf")) {
+    if (golfEventTour(event) === wanted) take(event);
   }
   return events;
 }
@@ -462,8 +505,8 @@ export async function getFieldPolymarketMarkets(args: {
 
   if (wanted.includes("polymarket")) {
     venues.push(await safe(async () => {
-      if (!args.league.gammaSeriesId) return noneFound("polymarket");
-      let events = filterGammaField(await fetchGammaEvents(args.league.gammaSeriesId), args.league, date, market, now);
+      if (!args.league.gammaSeriesId && !args.league.gammaTagId) return noneFound("polymarket");
+      let events = filterGammaField(await fetchGammaLeagueEvents(args.league), args.league, date, market, now);
       if (args.team && kind !== "golf") events = events.filter((event) => gammaHitsTeam(event, args.team ?? ""));
       const built = [];
       for (const event of events) {
@@ -475,7 +518,7 @@ export async function getFieldPolymarketMarkets(args: {
         built.push({ ...publicGammaFight(event, filtered.length ? filtered : markets), matchedBy: date ? "eventDate" : "startTime" });
       }
       if (!built.length) return noneFound("polymarket");
-      return { venue: "polymarket", status: "ok", matchedBy: built.map((event) => event.matchedBy).join("; "), events: built };
+      return { venue: "polymarket", status: "ok", matchedBy: uniqueMatchedBy(built.map((event) => String(event.matchedBy ?? ""))), events: built };
     }, "polymarket"));
   }
 
@@ -718,14 +761,48 @@ export async function getFieldMarketOdds(args: {
     matchedBy: "name",
     averaged: false,
     pricesNote: FIELD_PRICES_NOTE,
-    game: {
-      name: query,
-      startUtc: date ? `${date}T00:00:00Z` : "",
-      easternDate: date ?? "",
-      away: { id: null, abbrev: lastToken(query), location: "", name: query, displayName: query },
-      home: { id: null, abbrev: lastToken(query), location: "", name: query, displayName: query },
-    },
+    game: fieldGame(query, venues, date, kind),
     venues,
+  };
+}
+
+function sideFromName(name: string): Record<string, unknown> {
+  return { id: null, abbrev: lastToken(name), location: "", name, displayName: name };
+}
+
+function blankSide(): Record<string, unknown> {
+  return { id: null, abbrev: "", location: "", name: "", displayName: "" };
+}
+
+/** Boxing and golf searches are not a home/away pair. Use matched fighter or club names when a venue found them. */
+function fieldGame(query: string, venues: VenueResult[], date: string | undefined, kind: string): Record<string, unknown> {
+  let away = blankSide();
+  let home = blankSide();
+  let name = query;
+  if (kind === "fight" || kind === "tgl") {
+    for (const venue of venues) {
+      const events = Array.isArray(venue.events) ? venue.events.map(asRecord) : [];
+      for (const event of events) {
+        const left = asRecord(event.away);
+        const right = asRecord(event.home);
+        const leftName = String(left.name ?? asRecord(event.long).name ?? "");
+        const rightName = String(right.name ?? asRecord(event.short).name ?? "");
+        if (leftName && rightName && leftName !== rightName) {
+          away = sideFromName(leftName);
+          home = sideFromName(rightName);
+          name = `${leftName} vs ${rightName}`;
+          break;
+        }
+      }
+      if (away.name && home.name) break;
+    }
+  }
+  return {
+    name,
+    startUtc: date ? `${date}T00:00:00Z` : "",
+    easternDate: date ?? "",
+    away,
+    home,
   };
 }
 
@@ -748,7 +825,7 @@ async function matchFightVenues(
   if (wanted.includes("polymarket")) {
     venues.push(await safe(async () => {
       if (!league.gammaSeriesId) return noneFound("polymarket");
-      const events = (await fetchGammaEvents(league.gammaSeriesId)).filter((event) => isGammaFightSlug(league.gammaSport, event.slug));
+      const events = (await fetchGammaLeagueEvents(league)).filter((event) => isGammaFightSlug(league.gammaSport, event.slug));
       const hits = events.filter((event) => {
         const names = namesFromGammaTeams(event.teams ?? undefined) ?? namesFromTitle(event.title ?? "");
         if (!names) return false;

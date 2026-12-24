@@ -56,7 +56,7 @@ export function anyPersonHits(names: Array<string | undefined | null>, query: st
 export function splitVersus(title: string): { left: string; right: string } | null {
   const match = title.split(/\s+vs\.?\s+/i);
   if (match.length !== 2) return null;
-  const left = match[0]?.replace(/^boxing:\s*/i, "").trim() ?? "";
+  const left = match[0]?.replace(/^(?:boxing|tgl|ufc|mma):\s*/i, "").trim() ?? "";
   const right = match[1]?.replace(/\s+\(.*\)$/, "").trim() ?? "";
   if (!left || !right) return null;
   return { left, right };

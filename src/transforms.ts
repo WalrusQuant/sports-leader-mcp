@@ -527,10 +527,12 @@ export function transformGameOdds(data: unknown, ctx?: Ctx): unknown {
   const homeTeam = {
     id: event.home?.id ?? teamIdFromOdds("home"),
     abbrev: event.home?.abbrev ?? null,
+    ...(event.home?.name ? { name: event.home.name } : {}),
   };
   const awayTeam = {
     id: event.away?.id ?? teamIdFromOdds("away"),
     abbrev: event.away?.abbrev ?? null,
+    ...(event.away?.name ? { name: event.away.name } : {}),
   };
   if (Array.isArray(root.fights)) {
     return {
@@ -595,8 +597,8 @@ export function transformGameOdds(data: unknown, ctx?: Ctx): unknown {
 interface EventCtx {
   id: string | null;
   startUtc: string | null;
-  home?: { id: string; abbrev: string | null };
-  away?: { id: string; abbrev: string | null };
+  home?: { id: string; abbrev: string | null; name?: string };
+  away?: { id: string; abbrev: string | null; name?: string };
 }
 
 /**
@@ -622,9 +624,11 @@ export function eventContext(raw: unknown): EventCtx {
     if (!c) return undefined;
     const id = String(c.id ?? idFromRef(c.team, "teams") ?? idFromRef(c.athlete, "athletes") ?? "");
     const athlete = d(c.athlete);
-    const athleteName = String(athlete.shortName ?? athlete.displayName ?? athlete.fullName ?? "");
-    const abbrev = abbrevFor(homeAway) ?? (athleteName ? athleteName.split(/\s+/).pop() ?? null : null);
-    return id ? { id, abbrev } : undefined;
+    const athleteName = String(athlete.displayName ?? athlete.fullName ?? athlete.shortName ?? "");
+    const teamAbbrev = d(c.team).abbreviation ? String(d(c.team).abbreviation) : null;
+    const abbrev = teamAbbrev ?? abbrevFor(homeAway) ?? (athleteName ? athleteName.split(/\s+/).pop() ?? null : null);
+    if (!id) return undefined;
+    return athleteName && !teamAbbrev ? { id, abbrev, name: athleteName } : { id, abbrev };
   };
   return {
     id: ev.id !== undefined ? String(ev.id) : null,

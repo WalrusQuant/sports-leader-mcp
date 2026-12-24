@@ -59,6 +59,8 @@ const GAMMA_SLUGS: Record<string, string> = {
   "2027-masters-tournament-winner": "gamma-golf-farmers.json",
   "2027-masters-tournament-top5": "gamma-golf-farmers.json",
   "2026-farmers-insurance-open-winner": "gamma-golf-farmers.json",
+  "tgl-jup-la-2026-12-27": "gamma-tgl-jup.json",
+  "tgl-bos-mot-2026-12-27": "gamma-tgl-jup.json",
 };
 
 const US_SERIES: Record<string, string> = {
@@ -109,6 +111,8 @@ function marketFixture(url: URL): { status: number; file?: string } | undefined 
     }
     if (url.pathname.endsWith("/events")) {
       const series = url.searchParams.get("series_id") ?? "";
+      const tag = url.searchParams.get("tag_id") ?? "";
+      if (tag === "100219") return { status: 200, file: join(MARKET_FIXTURES, "gamma-tgl-events.json") };
       if (GAMMA_SERIES[series]) return { status: 200, file: join(MARKET_FIXTURES, GAMMA_SERIES[series]) };
       const nfl = series === "12185" || series === "";
       const file = nfl
@@ -137,6 +141,7 @@ function marketFixture(url: URL): { status: number; file?: string } | undefined 
     }
     if (url.pathname.endsWith("/sports")) return { status: 200, file: join(MARKET_FIXTURES, "us-sports.json") };
     if (url.pathname.endsWith("/events")) {
+      if ((url.searchParams.get("tag_slug") ?? "") === "golf") return { status: 200, file: join(MARKET_FIXTURES, "us-golf-tag.json") };
       const series = url.searchParams.get("series_id") ?? url.searchParams.get("seriesId") ?? "";
       const file = US_SERIES[series];
       return file ? { status: 200, file: join(MARKET_FIXTURES, file) } : { status: 404 };

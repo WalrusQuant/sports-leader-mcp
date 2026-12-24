@@ -10,7 +10,7 @@ import { installFixtureFetch } from "../fixture-fetch.js";
 import { resetMarketClient } from "./http.js";
 import { LEAGUES, resolveLeague } from "./aliases.js";
 import { buildFightEvents, isGammaFightSlug } from "./combat.js";
-import { buildGolfEvents, golfTourOf, isLivSport } from "./golf.js";
+import { buildGolfEvents, golfEventTour, golfTourOf, isLivSport } from "./golf.js";
 import { personHits } from "./names.js";
 import { parseFightEventTicker, parseGolfEventTicker } from "./parse.js";
 import { getKalshiMarkets, getMarketOdds, getPolymarketMarkets } from "./service.js";
@@ -76,6 +76,11 @@ test("LIV sports and copy are excluded from golf tour matching", () => {
   assert.equal(golfTourOf({ sport: "masters", image: "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/golf.png" }), "pga");
   assert.equal(golfTourOf({ sport: "tgl", image: "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/golf-v2.png" }), "tgl");
   assert.equal(golfTourOf({ sport: "liv", image: "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/liv.png" }), null);
+  assert.equal(golfTourOf({ sport: "masttour", image: "", slug: "pga-masttour-2027-04-08-w" }), "pga");
+  assert.equal(golfTourOf({ sport: "pga", image: "" }), "pga");
+  assert.equal(golfTourOf({ sport: "masttour", image: "", tags: [{ id: "20", slug: "golf" }, { id: "1950", slug: "masttour" }] }), "pga");
+  assert.equal(golfEventTour({ slug: "liv-riyadh-2026-02-06-w", title: "LIV Golf Riyadh Winner", tags: [{ slug: "golf" }, { slug: "liv" }] }), null);
+  assert.equal(golfEventTour({ slug: "tgl-jup-la-2026-12-27", tags: [{ slug: "golf" }, { slug: "tgl" }] }), "tgl");
 });
 
 test("UFC athlete odds normalize like team moneylines", () => {
@@ -106,7 +111,9 @@ describe("field market tools", { concurrency: false }, () => {
     const golf = await getKalshiMarkets({ league: "pga", team: "Spieth" });
     const golfEvents = golf.events as Array<{ eventTicker: string; markets: Array<{ name?: string; yesBid: number }> }>;
     assert.equal(golfEvents[0]?.eventTicker, "KXPGATOUR-MAST27");
-    assert.equal(golfEvents[0]?.markets.some((market) => market.name === "Jordan Spieth" && market.yesBid === 0.01), true);
+    assert.equal(golfEvents[0]?.markets.length, 1);
+    assert.equal(golfEvents[0]?.markets[0]?.name, "Jordan Spieth");
+    assert.equal(golfEvents[0]?.markets[0]?.yesBid, 0.01);
 
     const boxing = await getKalshiMarkets({ league: "boxing", date: "20261224" });
     const fights = boxing.events as Array<{ scheduledDate: string; fighters: Array<{ name: string }> }>;
@@ -129,12 +136,25 @@ describe("field market tools", { concurrency: false }, () => {
     assert.equal(venues[0]?.events?.[0]?.slug, "2027-masters-tournament-winner");
     assert.equal(JSON.stringify(golf).toLowerCase().includes("liv"), false);
 
+    const usGolf = await getPolymarketMarkets({ league: "pga", venue: "polymarket_us" });
+    const usGolfVenue = (usGolf.venues as Array<{ status: string; events?: Array<{ slug?: string }> }>)[0];
+    assert.equal(usGolfVenue?.status, "ok");
+    assert.equal(usGolfVenue?.events?.some((event) => event.slug === "pga-masttour-2027-04-08-w"), true);
+    assert.equal(JSON.stringify(usGolf).toLowerCase().includes("liv"), false);
+
+    const tgl = await getPolymarketMarkets({ league: "tgl", team: "Jupiter", venue: "polymarket" });
+    const tglVenue = (tgl.venues as Array<{ status: string; events?: Array<{ slug?: string; away?: { name?: string }; home?: { name?: string } }> }>)[0];
+    assert.equal(tglVenue?.status, "ok");
+    assert.equal(tglVenue?.events?.[0]?.slug, "tgl-jup-la-2026-12-27");
+    assert.match(`${tglVenue?.events?.[0]?.away?.name} ${tglVenue?.events?.[0]?.home?.name}`, /Jupiter Links Golf Club/);
+
     const boxing = await getPolymarketMarkets({ league: "boxing", date: "20261224", team: "Paul", venue: "both" });
-    const both = boxing.venues as Array<{ venue: string; status: string; events?: Array<{ slug?: string; title?: string }> }>;
+    const both = boxing.venues as Array<{ venue: string; status: string; matchedBy?: string; events?: Array<{ slug?: string; title?: string }> }>;
     const global = both.find((venue) => venue.venue === "polymarket");
     const us = both.find((venue) => venue.venue === "polymarket_us");
     assert.equal(global?.status, "ok");
     assert.equal(global?.events?.some((event) => event.slug === "boxing-paul-doumbe-2026-12-24"), true);
+    assert.equal(global?.matchedBy, "eventDate");
     assert.equal(us?.status, "ok");
     assert.equal(us?.events?.some((event) => String(event.slug).includes("jakpau-ceddou")), true);
   });
@@ -150,21 +170,30 @@ describe("field market tools", { concurrency: false }, () => {
     assert.equal(venues.find((venue) => venue.venue === "polymarket_us")?.status, "ok");
 
     const boxing = await getMarketOdds({ sport: "boxing", league: "boxing", team: "Doumbe", date: "20261224" });
-    const boxingVenues = boxing.venues as Array<{ venue: string; status: string }>;
+    const boxingGame = boxing.game as { away: { name: string }; home: { name: string } };
+    assert.notEqual(boxingGame.away.name, "Doumbe");
+    assert.notEqual(boxingGame.home.name, "Doumbe");
+    assert.match(`${boxingGame.away.name} ${boxingGame.home.name}`, /Doumb/);
+    const boxingVenues = boxing.venues as Array<{ venue: string; status: string; matchedBy?: string }>;
     assert.equal(boxingVenues.find((venue) => venue.venue === "kalshi")?.status, "ok");
     assert.equal(boxingVenues.find((venue) => venue.venue === "polymarket")?.status, "ok");
     assert.equal(boxingVenues.find((venue) => venue.venue === "polymarket_us")?.status, "ok");
+    const boxingPoly = boxingVenues.find((venue) => venue.venue === "polymarket");
+    assert.equal(boxingPoly?.matchedBy?.includes("startTime; startTime"), false);
   });
 
   test("get_game_odds returns every UFC fight on a card with athlete moneylines", async () => {
     const raw = await getGameOdds.handler({ sport: "mma", league: "ufc", eventId: "600061401" });
     const event = JSON.parse(readFileSync(join(process.cwd(), "test", "fixtures", "ufc", "event.json"), "utf8"));
     const compact = transformGameOdds(raw, { args: { eventId: "600061401" }, context: event }) as {
-      fights: Array<{ eventId: string; odds: Array<{ homeMoneyLine: number; awayMoneyLine: number }> }>;
+      fights: Array<{ eventId: string; homeTeam: { name?: string; abbrev: string | null }; awayTeam: { name?: string }; odds: Array<{ homeMoneyLine: number; awayMoneyLine: number }> }>;
     };
     assert.equal(compact.fights.length, 3);
     const conceicao = compact.fights.find((fight) => fight.eventId === "401936140");
     assert.equal(conceicao?.odds[0]?.homeMoneyLine, -218);
     assert.equal(conceicao?.odds[0]?.awayMoneyLine, 180);
+    assert.equal(conceicao?.homeTeam.name, "Roque Conceição");
+    assert.equal(conceicao?.awayTeam.name, "Nilson Rojas");
+    assert.equal(conceicao?.homeTeam.abbrev, "Conceição");
   });
 });

@@ -539,6 +539,16 @@
       "series": "1249",
       "isOperational": true,
       "automaticResolution": false
+    },
+    {
+      "sport": "masttour",
+      "image": "",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1950",
+      "series": "663",
+      "isOperational": true,
+      "automaticResolution": false
     }
   ]
 }

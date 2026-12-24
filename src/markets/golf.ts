@@ -46,15 +46,60 @@ export function isLivSport(sport: { sport?: string; image?: string; series?: str
   return code === "liv" || image.includes("/liv.") || image.includes("liv.png") || sport.series === "271" || sport.series === "202";
 }
 
-export function golfTourOf(sport: { sport?: string; image?: string }): "pga" | "lpga" | "dp-world-tour" | "tgl" | null {
-  if (isLivSport(sport)) return null;
+export interface GolfTourHint {
+  sport?: string;
+  image?: string;
+  slug?: string;
+  series?: string;
+  title?: string;
+  tags?: unknown;
+}
+
+function tagSlugs(tags: unknown): string[] {
+  if (!Array.isArray(tags)) {
+    const text = String(tags ?? "").toLowerCase();
+    return text ? text.split(/[,\s]+/).filter(Boolean) : [];
+  }
+  return tags.flatMap((tag) => {
+    if (typeof tag === "string") return [tag.toLowerCase()];
+    if (tag && typeof tag === "object") {
+      const row = tag as { slug?: unknown; label?: unknown; id?: unknown };
+      return [row.slug, row.label, row.id].filter((value) => value != null).map((value) => String(value).toLowerCase());
+    }
+    return [];
+  });
+}
+
+function hasTag(hint: GolfTourHint, slug: string): boolean {
+  return tagSlugs(hint.tags).includes(slug);
+}
+
+/** PGA, LPGA, DP World Tour, or TGL. Empty images still count when the slug or golf tag says so. LIV is null. */
+export function golfTourOf(sport: GolfTourHint): "pga" | "lpga" | "dp-world-tour" | "tgl" | null {
+  if (isLivSport(sport) || isLivText(sport.slug) || isLivText(sport.title) || isLivText(sport.sport) || hasTag(sport, "liv")) return null;
   const code = (sport.sport ?? "").toLowerCase();
   const image = (sport.image ?? "").toLowerCase();
-  if (code === "tgl") return "tgl";
-  if (code === "lpga" || image.includes("lpga")) return "lpga";
-  if (image.includes("dpwt") || code === "dpwt") return "dp-world-tour";
-  if (image.includes("golf")) return "pga";
+  const slug = (sport.slug ?? "").toLowerCase();
+  const series = (sport.series ?? "").toLowerCase();
+  if (code === "tgl" || slug.startsWith("tgl-") || series.startsWith("tgl") || hasTag(sport, "tgl")) return "tgl";
+  if (code === "lpga" || image.includes("lpga") || slug.startsWith("lpga-") || hasTag(sport, "lpga")) return "lpga";
+  if (image.includes("dpwt") || code === "dpwt" || slug.startsWith("dpwt-") || slug.startsWith("dp-world") || hasTag(sport, "dpwt") || hasTag(sport, "dp-world-tour")) {
+    return "dp-world-tour";
+  }
+  if (image.includes("golf") || code === "pga" || slug.startsWith("pga-") || hasTag(sport, "pga") || hasTag(sport, "golf") || hasTag(sport, "20") || hasTag(sport, "100219")) {
+    return "pga";
+  }
   return null;
+}
+
+export function golfEventTour(event: Record<string, unknown>): "pga" | "lpga" | "dp-world-tour" | "tgl" | null {
+  return golfTourOf({
+    sport: String(event.seriesSlug ?? event.sport ?? ""),
+    slug: String(event.slug ?? ""),
+    series: String(event.seriesSlug ?? event.series ?? ""),
+    title: String(event.title ?? ""),
+    tags: event.tags,
+  });
 }
 
 function asRecord(value: unknown): Record<string, unknown> {

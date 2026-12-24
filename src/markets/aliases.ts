@@ -97,6 +97,8 @@ export interface LeagueMarketConfig {
   kind?: MarketKind;
   /** Gamma `/sports` series id. Fixed so we never download a catalog at runtime. Empty when Gamma has no series. */
   gammaSeriesId: string;
+  /** Gamma tag id used when the league has no series. TGL matches are tagged golf and use `tgl-` slugs. */
+  gammaTagId?: string;
   /** Gamma sport code used in slugs (`cfb`, not `college-football`). */
   gammaSport: string;
   /** Polymarket US series id, when listing does not go through a Gamma usId. */
@@ -198,6 +200,7 @@ export const LEAGUES: Record<string, LeagueMarketConfig> = {
     league: "tgl",
     kind: "tgl",
     gammaSeriesId: "",
+    gammaTagId: "100219",
     gammaSport: "tgl",
     usSeriesId: "1249",
     kalshi: { winner: "KXTGLMATCH" },

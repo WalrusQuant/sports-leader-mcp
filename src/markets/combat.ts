@@ -186,7 +186,7 @@ export function namesFromGammaTeams(teams: Array<{ name?: string; alias?: string
 }
 
 export function namesFromTitle(title: string): { left: string; right: string } | null {
-  return splitVersus(title.replace(/^boxing:\s*/i, "").replace(/^ufc\s+\d+:\s*/i, ""));
+  return splitVersus(title.replace(/^(?:boxing|tgl|ufc|mma):\s*/i, "").replace(/^ufc\s+\d+:\s*/i, ""));
 }
 
 export function isGammaFightSlug(sport: string, slug: string | undefined): boolean {

@@ -177,6 +177,7 @@ export const gameSummaryOutput = withEnvelope({
 const teamRefSchema = obj({
   id: z.string().nullable(),
   abbrev: z.string().nullable(),
+  name: optStr,
 });
 
 export const gameOddsOutput = withEnvelope({

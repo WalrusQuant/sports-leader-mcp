@@ -1,0 +1,64 @@
+{
+  "events": [
+    {
+      "slug": "pga-masttour-2027-04-08-w",
+      "title": "Masters Tournament Winner",
+      "seriesSlug": "masttour",
+      "startDate": "2027-04-08T00:00:00Z",
+      "closed": false,
+      "active": true,
+      "tags": [
+        { "id": "2", "label": "Sports", "slug": "sports" },
+        { "id": "20", "label": "Golf", "slug": "golf" },
+        { "id": "895", "label": "PGA", "slug": "pga" },
+        { "id": "1950", "label": "Masters Tournament", "slug": "masttour" }
+      ],
+      "markets": [
+        {
+          "slug": "tec-pga-masttour-2027-04-08-w-sco",
+          "question": "2027 Masters Tournament Winner",
+          "marketType": "futures",
+          "sportsMarketType": "futures",
+          "outcomes": "[\"Yes\",\"No\"]",
+          "outcomePrices": "[\"0.12\",\"0.88\"]",
+          "title": "Scottie Scheffler",
+          "titleShort": "Scottie Scheffler"
+        },
+        {
+          "slug": "tec-pga-masttour-2027-04-08-w-spi",
+          "question": "2027 Masters Tournament Winner",
+          "marketType": "futures",
+          "sportsMarketType": "futures",
+          "outcomes": "[\"Yes\",\"No\"]",
+          "outcomePrices": "[\"0.04\",\"0.96\"]",
+          "title": "Jordan Spieth",
+          "titleShort": "Jordan Spieth"
+        }
+      ]
+    },
+    {
+      "slug": "liv-riyadh-2026-02-06-w",
+      "title": "LIV Golf Riyadh Winner",
+      "seriesSlug": "liv",
+      "startDate": "2026-02-06T00:00:00Z",
+      "closed": false,
+      "tags": [
+        { "id": "20", "label": "Golf", "slug": "golf" },
+        { "id": "897", "label": "LIV", "slug": "liv" }
+      ],
+      "markets": []
+    },
+    {
+      "slug": "tgl-jup-la-2026-12-27",
+      "title": "Jupiter Links Golf Club vs Los Angeles Golf Club",
+      "seriesSlug": "tgl-2026",
+      "startDate": "2026-12-27T20:00:00Z",
+      "closed": false,
+      "tags": [
+        { "id": "20", "label": "Golf", "slug": "golf" },
+        { "id": "2471", "label": "TGL", "slug": "tgl" }
+      ],
+      "markets": []
+    }
+  ]
+}

@@ -13,6 +13,7 @@ All notable changes to sports-leader-mcp. Dates are US Central.
 ### Fixed
 
 - `get_game_odds` loads each UFC fight competition on a card and normalizes `homeAthleteOdds` and `awayAthleteOdds`.
+- Polymarket US golf includes PGA series with an empty image, including the 2027 Masters. Global TGL matches are read from the Gamma golf tag. Kalshi golf `team` filters keep the matching golfer. UFC `get_game_odds` returns fighter names. Boxing and golf `get_market_odds` no longer copy the search text into both sides.
 
 
 

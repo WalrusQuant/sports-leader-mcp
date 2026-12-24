@@ -60,8 +60,8 @@ const DIVISION_I_SCOREBOARD_LIMIT = 400;
 /** ESPN returns 400 for dates=YYYYMMDD-YYYYMMDD on every league scoreboard. */
 const SCOREBOARD_RANGE_CONCURRENCY = 4;
 
-function asEvent(value: unknown): { name?: unknown; competitions?: unknown[] } {
-  return value !== null && typeof value === "object" ? (value as { name?: unknown; competitions?: unknown[] }) : {};
+function asEvent(value: unknown): { name?: unknown; date?: unknown; competitions?: unknown[] } {
+  return value !== null && typeof value === "object" ? (value as { name?: unknown; date?: unknown; competitions?: unknown[] }) : {};
 }
 
 /** UFC fight odds live under the card event id, not the fight competition id. */
@@ -69,7 +69,7 @@ async function findCardForCompetition(
   sport: string,
   league: string,
   competitionId: string,
-): Promise<{ cardId: string; event: { name?: unknown; competitions?: unknown[] } } | null> {
+): Promise<{ cardId: string; event: { name?: unknown; date?: unknown; competitions?: unknown[] } } | null> {
   const board = asEvent(await fetchScoreboard(sport, league, {}));
   const events = Array.isArray((board as { events?: unknown[] }).events) ? (board as { events: unknown[] }).events : [];
   for (const raw of events) {
@@ -82,6 +82,55 @@ async function findCardForCompetition(
     return { cardId, event: { ...card, competitions: [hit] } };
   }
   return null;
+}
+
+function asRows(value: unknown): Record<string, unknown>[] {
+  return Array.isArray(value) ? value.filter((row) => row !== null && typeof row === "object").map((row) => row as Record<string, unknown>) : [];
+}
+
+function athleteNamed(competitor: Record<string, unknown>): boolean {
+  const athlete = competitor.athlete !== null && typeof competitor.athlete === "object" ? (competitor.athlete as Record<string, unknown>) : {};
+  return Boolean(athlete.displayName || athlete.fullName || athlete.shortName);
+}
+
+function cardNeedsNames(event: { competitions?: unknown[] }): boolean {
+  return asRows(event.competitions).some((competition) => asRows(competition.competitors).some((competitor) => !athleteNamed(competitor)));
+}
+
+/** Core UFC events only link athletes. The scoreboard competition carries fighter names. */
+async function withFightNames(
+  sport: string,
+  league: string,
+  event: { name?: unknown; date?: unknown; competitions?: unknown[] },
+): Promise<{ name?: unknown; date?: unknown; competitions?: unknown[] }> {
+  if (sport !== "mma" || !cardNeedsNames(event)) return event;
+  const stamp = typeof event.date === "string" ? event.date : "";
+  const dates = stamp ? easternYmd(new Date(stamp)).replaceAll("-", "") : undefined;
+  let board: { events?: unknown[] };
+  try {
+    board = asEvent(await fetchScoreboard(sport, league, dates ? { dates } : {})) as { events?: unknown[] };
+  } catch {
+    return event;
+  }
+  const named = new Map<string, Record<string, unknown>>();
+  for (const card of asRows(board.events)) {
+    for (const competition of asRows(card.competitions)) {
+      for (const competitor of asRows(competition.competitors)) {
+        if (competitor.id != null && athleteNamed(competitor)) named.set(String(competitor.id), competitor);
+      }
+    }
+  }
+  if (!named.size) return event;
+  return {
+    ...event,
+    competitions: asRows(event.competitions).map((competition) => ({
+      ...competition,
+      competitors: asRows(competition.competitors).map((competitor) => {
+        const hit = competitor.id != null ? named.get(String(competitor.id)) : undefined;
+        return hit ? { ...competitor, athlete: hit.athlete } : competitor;
+      }),
+    })),
+  };
 }
 
 let nowOverride: (() => Date) | null = null;
@@ -471,9 +520,9 @@ export const getGameOdds = defineTool({
     } catch (err) {
       if (!(err instanceof UpstreamError && err.status === 404)) throw err;
       let cardId = eventId;
-      let event: { name?: unknown; competitions?: unknown[] };
+      let event: { name?: unknown; date?: unknown; competitions?: unknown[] };
       try {
-        event = asEvent(await fetchJson(`${BASE.core}/${sport}/leagues/${league}/events/${eventId}`));
+        event = await withFightNames(sport, league, asEvent(await fetchJson(`${BASE.core}/${sport}/leagues/${league}/events/${eventId}`)));
       } catch (eventErr) {
         if (!(eventErr instanceof UpstreamError && eventErr.status === 404)) throw eventErr;
         const found = await findCardForCompetition(sport, league, eventId);
@@ -508,7 +557,7 @@ export const getGameOdds = defineTool({
   // in the odds document; one small cached core-API event fetch supplies it.
   context: async ({ sport, league, eventId }) => {
     try {
-      return await fetchJson(`${BASE.core}/${sport}/leagues/${league}/events/${eventId}`);
+      return await withFightNames(sport, league, asEvent(await fetchJson(`${BASE.core}/${sport}/leagues/${league}/events/${eventId}`)));
     } catch (err) {
       if (!(err instanceof UpstreamError && err.status === 404)) throw err;
       if (sport !== "mma") throw err;
