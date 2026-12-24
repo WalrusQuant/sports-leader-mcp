@@ -19,6 +19,7 @@ import {
   labelMatchesTeam,
   oddsVenues,
   parseKalshiEventTicker,
+  normalizeMarketType,
   polymarketGameSlug,
   polymarketUsSlug,
   polymarketVenues,
@@ -124,6 +125,12 @@ test("Polymarket global slugs use the UTC date and the US slug is aec- plus usId
   assert.equal(gammaEventOnDate(events[0], "2026-10-11"), true);
   assert.equal(gammaEventIsCurrent(events[1], new Date("2026-11-16T12:00:00Z")), false);
   assert.equal(gammaEventOnDate(events[1], "2026-10-11"), false);
+});
+
+test("rounds stays a combat market type and does not become a team total", () => {
+  assert.deepEqual(normalizeMarketType("rounds"), { key: "rounds", gamma: "rounds" });
+  assert.deepEqual(normalizeMarketType("totals"), { key: "total", gamma: "totals" });
+  assert.deepEqual(normalizeMarketType("total"), { key: "total", gamma: "totals" });
 });
 
 test("venue filters keep labels and do not invent a third blended book", () => {

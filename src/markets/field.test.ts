@@ -9,10 +9,11 @@ import { apiCache } from "../client.js";
 import { installFixtureFetch } from "../fixture-fetch.js";
 import { resetMarketClient } from "./http.js";
 import { LEAGUES, resolveLeague } from "./aliases.js";
-import { buildFightEvents, isGammaFightSlug } from "./combat.js";
-import { buildGolfEvents, golfEventTour, golfTourOf, isLivSport } from "./golf.js";
+import { buildFightEvents, fightHits, gammaFightOnDate, isGammaFightSlug, usFightOnDate } from "./combat.js";
+import { golfOutcomePrice } from "./field.js";
+import { buildGolfEvents, golfEventTour, golfTourOf, isLivSport, usGolfKind } from "./golf.js";
 import { personHits } from "./names.js";
-import { parseFightEventTicker, parseGolfEventTicker } from "./parse.js";
+import { normalizeMarketType, parseFightEventTicker, parseGolfEventTicker } from "./parse.js";
 import { getKalshiMarkets, getMarketOdds, getPolymarketMarkets } from "./service.js";
 import { getGameOdds } from "../tools/scoreboard.js";
 import { transformGameOdds } from "../transforms.js";
@@ -42,6 +43,65 @@ test("fighter and golfer names match across accents and surnames", () => {
   assert.equal(personHits("Charles Oliveira", "Oliveira"), true);
   assert.equal(personHits("Jordan Spieth", "Spieth"), true);
   assert.equal(personHits("Angela Hill", "Dyer"), false);
+  assert.equal(personHits("Jan Błachowicz", "Blachowicz"), true);
+  assert.equal(personHits("Sean O'Malley", "OMalley"), true);
+  assert.equal(personHits("Sean O'Malley", "O'Malley"), true);
+});
+
+test("Kalshi winner codes that end in KO keep the fighter name", () => {
+  const fights = buildFightEvents(read("kalshi-boxing-winner.json").markets);
+  const kamoko = fights.find((event) => event.eventTicker === "KXBOXING-26DEC20KAMOKOQUARTE");
+  assert.equal(kamoko?.away?.code, "KAMOKO");
+  assert.equal(kamoko?.home?.code, "QUARTE");
+  assert.equal(kamoko?.away?.name, "Abu Kamoko");
+  assert.equal(kamoko?.home?.name, "Abdul Aziz Quartey");
+  assert.equal(fightHits(kamoko ?? {}, "Kamoko"), true);
+  const props = buildFightEvents(
+    [
+      {
+        event_ticker: "KXBOXINGMOV-26DEC24CAMEROMAYER",
+        ticker: "KXBOXINGMOV-26DEC24CAMEROMAYER-MAYERSUB",
+        title: "Mikaela Mayer wins by submission",
+        yes_sub_title: "Mikaela Mayer",
+      },
+      {
+        event_ticker: "KXBOXINGMOV-26DEC24CAMEROMAYER",
+        ticker: "KXBOXINGMOV-26DEC24CAMEROMAYER-CAMEROKO",
+        title: "Chantelle Cameron wins by KO",
+        yes_sub_title: "Chantelle Cameron",
+      },
+    ],
+    ["CAMERO", "MAYER"],
+  );
+  assert.equal(props[0]?.away?.code, "CAMERO");
+  assert.equal(props[0]?.home?.code, "MAYER");
+});
+
+test("US golf Yes prices follow marketSides when outcomes are No then Yes", () => {
+  assert.equal(
+    golfOutcomePrice({
+      outcomes: "[\"No\",\"Yes\"]",
+      outcomePrices: "[\"0.3300\",\"0.5600\"]",
+      marketSides: [
+        { description: "Yes", price: "0.3300", long: true },
+        { description: "No", price: "0.5600", long: false },
+      ],
+    }),
+    0.33,
+  );
+  assert.equal(golfOutcomePrice({ outcomes: "[\"No\",\"Yes\"]", outcomePrices: "[\"0.0200\",\"0.1300\"]" }), 0.02);
+  assert.equal(usGolfKind({ slug: "pga-masttour-2027-04-08-w", title: "Masters Tournament Winner" }), "winner");
+  assert.equal(usGolfKind({ slug: "pga-masttour-2027-04-08-top5", title: "Masters Tournament Top 5" }), "top5");
+  assert.equal(normalizeMarketType("rounds").gamma, "rounds");
+  assert.equal(normalizeMarketType("totals").gamma, "totals");
+});
+
+test("fight date filters use the Eastern start date", () => {
+  assert.equal(gammaFightOnDate({ eventDate: "2026-12-24", startTime: "2026-12-24T18:30:00Z", slug: "boxing-paul-doumbe-2026-12-24" }, "2026-12-24"), true);
+  assert.equal(gammaFightOnDate({ eventDate: "2026-12-24", startTime: "2026-12-24T18:30:00Z", slug: "boxing-paul-doumbe-2026-12-24" }, "2026-12-25"), false);
+  assert.equal(usFightOnDate({ slug: "boxing-jakpau-ceddou-2026-12-25", startDate: "2026-12-24T23:00:00Z" }, "2026-12-24"), true);
+  assert.equal(usFightOnDate({ slug: "boxing-jakpau-ceddou-2026-12-25", startDate: "2026-12-24T23:00:00Z" }, "2026-12-25"), false);
+  assert.equal(usFightOnDate({ slug: "boxing-jakpau-ceddou-2026-12-25" }, "2026-12-25"), true);
 });
 
 test("Kalshi golf outrights and TGL matches parse without team codes", () => {
@@ -120,6 +180,13 @@ describe("field market tools", { concurrency: false }, () => {
     assert.equal(fights.length, 2);
     assert.equal(fights.every((fight) => fight.scheduledDate === "2026-12-24"), true);
 
+    const kamoko = await getKalshiMarkets({ league: "boxing", team: "Kamoko" });
+    const kamokoEvents = kamoko.events as Array<{ eventTicker: string; away: { name: string } | null; home: { name: string } | null; fighters: unknown[] }>;
+    assert.equal(kamokoEvents.length, 1);
+    assert.equal(kamokoEvents[0]?.eventTicker, "KXBOXING-26DEC20KAMOKOQUARTE");
+    assert.equal(kamokoEvents[0]?.away?.name, "Abu Kamoko");
+    assert.equal(kamokoEvents[0]?.fighters.length, 2);
+
     const mov = await getKalshiMarkets({ league: "boxing", market: "method_of_victory", team: "Mayer" });
     const movEvents = mov.events as Array<{ draw: boolean; markets: Array<{ outcome: string }> }>;
     assert.equal(movEvents[0]?.draw, true);
@@ -137,10 +204,39 @@ describe("field market tools", { concurrency: false }, () => {
     assert.equal(JSON.stringify(golf).toLowerCase().includes("liv"), false);
 
     const usGolf = await getPolymarketMarkets({ league: "pga", venue: "polymarket_us" });
-    const usGolfVenue = (usGolf.venues as Array<{ status: string; events?: Array<{ slug?: string }> }>)[0];
+    const usGolfVenue = (usGolf.venues as Array<{ status: string; events?: Array<{ slug?: string; markets?: Array<{ name?: string; price?: number }> }> }>)[0];
     assert.equal(usGolfVenue?.status, "ok");
     assert.equal(usGolfVenue?.events?.some((event) => event.slug === "pga-masttour-2027-04-08-w"), true);
+    assert.equal(usGolfVenue?.events?.some((event) => event.slug === "pga-masttour-2027-04-08-top5"), false);
     assert.equal(JSON.stringify(usGolf).toLowerCase().includes("liv"), false);
+
+    const usMasters = await getPolymarketMarkets({ league: "pga", team: "Masters", venue: "polymarket_us" });
+    const mastersVenue = (usMasters.venues as Array<{ status: string; events?: Array<{ slug?: string; markets?: unknown[] }> }>)[0];
+    const masters = mastersVenue?.events?.find((event) => event.slug === "pga-masttour-2027-04-08-w");
+    assert.equal(mastersVenue?.status, "ok");
+    assert.equal(masters?.markets?.length, 2);
+
+    const usScheffler = await getPolymarketMarkets({ league: "pga", team: "Scheffler", venue: "polymarket_us" });
+    const schefflerVenue = (usScheffler.venues as Array<{ status: string; events?: Array<{ slug?: string; markets?: Array<{ name?: string }> }> }>)[0];
+    const wins = schefflerVenue?.events?.find((event) => event.slug === "pga-wins-2027-08-29-scosch");
+    assert.equal(wins?.markets?.length, 5);
+    const mastersScheffler = schefflerVenue?.events?.find((event) => event.slug === "pga-masttour-2027-04-08-w");
+    assert.equal(mastersScheffler?.markets?.length, 1);
+    assert.equal(mastersScheffler?.markets?.[0]?.name, "Scottie Scheffler");
+
+    const usTop5 = await getPolymarketMarkets({ league: "pga", marketType: "top5", venue: "polymarket_us" });
+    const top5Venue = (usTop5.venues as Array<{ status: string; events?: Array<{ slug?: string }> }>)[0];
+    assert.equal(top5Venue?.status, "ok");
+    assert.deepEqual(top5Venue?.events?.map((event) => event.slug), ["pga-masttour-2027-04-08-top5"]);
+
+    const usCut = await getPolymarketMarkets({ league: "pga", marketType: "make_cut", venue: "polymarket_us" });
+    assert.equal((usCut.venues as Array<{ status: string }>)[0]?.status, "no market found");
+    const usBad = await getPolymarketMarkets({ league: "pga", marketType: "not_a_market", venue: "polymarket_us" });
+    assert.equal((usBad.venues as Array<{ status: string }>)[0]?.status, "no market found");
+
+    const ryder = usGolfVenue?.events?.find((event) => event.slug === "pga-ryder-2027-09-19-w");
+    assert.equal(ryder?.markets?.find((market) => market.name === "Team USA")?.price, 0.33);
+    assert.equal(ryder?.markets?.find((market) => market.name === "Tie")?.price, 0.02);
 
     const tgl = await getPolymarketMarkets({ league: "tgl", team: "Jupiter", venue: "polymarket" });
     const tglVenue = (tgl.venues as Array<{ status: string; events?: Array<{ slug?: string; away?: { name?: string }; home?: { name?: string } }> }>)[0];
@@ -157,6 +253,15 @@ describe("field market tools", { concurrency: false }, () => {
     assert.equal(global?.matchedBy, "eventDate");
     assert.equal(us?.status, "ok");
     assert.equal(us?.events?.some((event) => String(event.slug).includes("jakpau-ceddou")), true);
+
+    const nextDay = await getPolymarketMarkets({ league: "boxing", date: "20261225", venue: "both" });
+    const nextVenues = nextDay.venues as Array<{ venue: string; status: string; events?: Array<{ slug?: string }> }>;
+    const nextGlobal = nextVenues.find((venue) => venue.venue === "polymarket");
+    const nextUs = nextVenues.find((venue) => venue.venue === "polymarket_us");
+    assert.equal(nextGlobal?.status, "no market found");
+    assert.equal(nextUs?.status, "no market found");
+    assert.equal(nextGlobal?.events?.some((event) => String(event.slug).includes("2026-12-24")) ?? false, false);
+    assert.equal(nextUs?.events?.some((event) => String(event.slug).includes("jakpau-ceddou")) ?? false, false);
   });
 
   test("get_market_odds matches UFC from the ESPN card and boxing by fighter name", async () => {

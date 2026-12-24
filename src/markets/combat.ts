@@ -3,7 +3,7 @@
  * Draw and no-contest stay as their own outcomes.
  */
 
-import { dollarPrice, kalshiOutcomeCode, lineFromTitle, parseFightEventTicker } from "./parse.js";
+import { dollarPrice, easternDate, kalshiOutcomeCode, lineFromTitle, parseFightEventTicker } from "./parse.js";
 import { anyPersonHits, foldName, isDrawLabel, splitVersus } from "./names.js";
 
 export interface FightSide {
@@ -36,20 +36,24 @@ export interface FightEvent {
 }
 
 const PROP_SUFFIX = /^(DRAW|NC|YES|NO|Y|N|DIST|SUB|DEC|KOTKODQ|KO|TKO)$/i;
+const WINNER_FIGHT_SERIES = new Set(["KXBOXING", "KXUFCFIGHT", "KXMMAFIGHT"]);
 
 function asRecord(value: unknown): Record<string, unknown> {
   return value !== null && typeof value === "object" ? (value as Record<string, unknown>) : {};
 }
 
-function fighterCode(suffix: string): string | null {
+function fighterCode(suffix: string, series?: string): string | null {
   const raw = suffix.trim().toUpperCase();
   if (!raw || PROP_SUFFIX.test(raw) || /^\d+$/.test(raw)) return null;
   const head = raw.split("-")[0] ?? raw;
   if (PROP_SUFFIX.test(head) || /^\d+$/.test(head)) return null;
   const vic = head.match(/^([A-Z]+?)R\d/);
   if (vic?.[1]) return vic[1];
-  const method = head.match(/^([A-Z]+?)(SUB|DEC|KOTKODQ|KO|TKO)$/);
-  if (method?.[1] && method[1].length >= 2) return method[1];
+  // Winner codes can end in KO/TKO/SUB/DEC (KAMOKO). Strip those only on prop series.
+  if (series && !WINNER_FIGHT_SERIES.has(series)) {
+    const method = head.match(/^([A-Z]+?)(SUB|DEC|KOTKODQ|KO|TKO)$/);
+    if (method?.[1] && method[1].length >= 2) return method[1];
+  }
   if (/^[A-Z]{2,}$/.test(head)) return head;
   return null;
 }
@@ -100,7 +104,7 @@ export function buildFightEvents(rows: Record<string, unknown>[], seedCodes: str
       const outcome = kalshiOutcomeCode(eventTicker, ticker);
       const title = String(row.title ?? row.yes_sub_title ?? "");
       if (isDrawLabel(outcome) || isDrawLabel(String(row.yes_sub_title ?? "")) || isDrawLabel(title)) draw = true;
-      const code = fighterCode(outcome);
+      const code = fighterCode(outcome, parsed?.series);
       if (code) {
         codes.add(code);
         const name = fighterName(row);
@@ -147,7 +151,16 @@ function roundLine(title: string, outcome: string): number | null {
   return null;
 }
 
-export function fightHits(event: { fighters?: FightSide[]; away?: FightSide | null; home?: FightSide | null; title?: string }, query: string): boolean {
+export function fightHits(
+  event: {
+    fighters?: FightSide[];
+    away?: FightSide | null;
+    home?: FightSide | null;
+    title?: string;
+    markets?: Array<{ title?: string; outcome?: string }>;
+  },
+  query: string,
+): boolean {
   const names = [
     ...(event.fighters ?? []).flatMap((side) => [side.name, side.code]),
     event.away?.name,
@@ -155,6 +168,7 @@ export function fightHits(event: { fighters?: FightSide[]; away?: FightSide | nu
     event.home?.name,
     event.home?.code,
     event.title,
+    ...(event.markets ?? []).flatMap((market) => [market.title, market.outcome]),
   ];
   return anyPersonHits(names, query);
 }
@@ -222,12 +236,34 @@ export function usFightNames(event: Record<string, unknown>): string[] {
   return [];
 }
 
+export function slugDate(slug: string | undefined | null): string | null {
+  const match = String(slug ?? "").match(/(\d{4}-\d{2}-\d{2})$/);
+  return match?.[1] ?? null;
+}
+
 export function usEventDate(event: Record<string, unknown>): string | null {
   const start = typeof event.startDate === "string" ? event.startDate : "";
   if (start) return start.slice(0, 10);
-  const slug = String(event.slug ?? "");
-  const match = slug.match(/(\d{4}-\d{2}-\d{2})$/);
-  return match?.[1] ?? null;
+  return slugDate(String(event.slug ?? ""));
+}
+
+/** Eastern calendar date of the fight start, or the slug date when no start time exists. */
+export function gammaFightOnDate(
+  event: { eventDate?: string | null; startTime?: string | null; slug?: string },
+  date: string,
+): boolean {
+  if (event.startTime) return easternDate(event.startTime) === date;
+  if (event.eventDate) return event.eventDate === date;
+  return slugDate(event.slug) === date;
+}
+
+export function usFightOnDate(event: Record<string, unknown>, date: string): boolean {
+  const start = typeof event.startDate === "string" ? event.startDate : "";
+  if (start) return easternDate(start) === date;
+  const markets = Array.isArray(event.markets) ? event.markets.map(asRecord) : [];
+  const gameStart = markets.map((market) => market.gameStartTime).find((value) => typeof value === "string" && value);
+  if (typeof gameStart === "string" && gameStart) return easternDate(gameStart) === date;
+  return slugDate(String(event.slug ?? "")) === date;
 }
 
 export function datesNear(a: string | null | undefined, b: string | null | undefined, days = 1): boolean {

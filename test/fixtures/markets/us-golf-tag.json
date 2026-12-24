@@ -22,7 +22,11 @@
           "outcomes": "[\"Yes\",\"No\"]",
           "outcomePrices": "[\"0.12\",\"0.88\"]",
           "title": "Scottie Scheffler",
-          "titleShort": "Scottie Scheffler"
+          "titleShort": "Scottie Scheffler",
+          "marketSides": [
+            { "description": "Yes", "price": "0.12", "long": true },
+            { "description": "No", "price": "0.88", "long": false }
+          ]
         },
         {
           "slug": "tec-pga-masttour-2027-04-08-w-spi",
@@ -32,7 +36,141 @@
           "outcomes": "[\"Yes\",\"No\"]",
           "outcomePrices": "[\"0.04\",\"0.96\"]",
           "title": "Jordan Spieth",
-          "titleShort": "Jordan Spieth"
+          "titleShort": "Jordan Spieth",
+          "marketSides": [
+            { "description": "Yes", "price": "0.04", "long": true },
+            { "description": "No", "price": "0.96", "long": false }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pga-wins-2027-08-29-scosch",
+      "title": "Scottie Scheffler 2027 PGA TOUR Wins",
+      "seriesSlug": "pga-tour",
+      "startDate": "2027-01-21T17:00:00Z",
+      "closed": false,
+      "active": true,
+      "tags": [
+        { "id": "20", "label": "Golf", "slug": "golf" },
+        { "id": "895", "label": "PGA", "slug": "pga" }
+      ],
+      "markets": [
+        {
+          "slug": "aachc-pga-wins-2027-08-29-scosch-gte2lt4",
+          "question": "Scottie Scheffler 2027 PGA TOUR Wins",
+          "outcomes": "[\"Yes\",\"No\"]",
+          "outcomePrices": "[\"0.01\",\"0.91\"]",
+          "title": "2-3 Wins",
+          "titleShort": "2-3 Wins",
+          "marketSides": [
+            { "description": "Yes", "price": "0.01", "long": true },
+            { "description": "No", "price": "0.91", "long": false }
+          ]
+        },
+        {
+          "slug": "aachc-pga-wins-2027-08-29-scosch-gte4lt6",
+          "question": "Scottie Scheffler 2027 PGA TOUR Wins",
+          "outcomes": "[\"Yes\",\"No\"]",
+          "outcomePrices": "[\"0.02\",\"0.91\"]",
+          "title": "4-5 Wins",
+          "titleShort": "4-5 Wins"
+        },
+        {
+          "slug": "aachc-pga-wins-2027-08-29-scosch-gte6lt8",
+          "question": "Scottie Scheffler 2027 PGA TOUR Wins",
+          "outcomes": "[\"Yes\",\"No\"]",
+          "outcomePrices": "[\"0.01\",\"0.91\"]",
+          "title": "6-7 Wins",
+          "titleShort": "6-7 Wins"
+        },
+        {
+          "slug": "aachc-pga-wins-2027-08-29-scosch-gte8lt10",
+          "question": "Scottie Scheffler 2027 PGA TOUR Wins",
+          "outcomes": "[\"Yes\",\"No\"]",
+          "outcomePrices": "[\"0.01\",\"0.91\"]",
+          "title": "8-9 Wins",
+          "titleShort": "8-9 Wins"
+        },
+        {
+          "slug": "aachc-pga-wins-2027-08-29-scosch-gte10",
+          "question": "Scottie Scheffler 2027 PGA TOUR Wins",
+          "outcomes": "[\"Yes\",\"No\"]",
+          "outcomePrices": "[\"0.01\",\"0.91\"]",
+          "title": "10+ Wins",
+          "titleShort": "10+ Wins"
+        }
+      ]
+    },
+    {
+      "slug": "pga-ryder-2027-09-19-w",
+      "title": "2027 Ryder Cup Winner",
+      "seriesSlug": "rydecup",
+      "startDate": "2027-09-17T16:00:00Z",
+      "closed": false,
+      "active": true,
+      "tags": [
+        { "id": "20", "label": "Golf", "slug": "golf" },
+        { "id": "895", "label": "PGA", "slug": "pga" }
+      ],
+      "markets": [
+        {
+          "slug": "tec-pga-ryder-2027-09-19-w-usa",
+          "question": "2027 Ryder Cup Winner",
+          "outcomes": "[\"No\",\"Yes\"]",
+          "outcomePrices": "[\"0.3300\",\"0.5600\"]",
+          "title": "Team USA",
+          "titleShort": "Team USA",
+          "marketSides": [
+            { "description": "Yes", "price": "0.3300", "long": true },
+            { "description": "No", "price": "0.5600", "long": false }
+          ]
+        },
+        {
+          "slug": "tec-pga-ryder-2027-09-19-w-europe",
+          "question": "2027 Ryder Cup Winner",
+          "outcomes": "[\"Yes\",\"No\"]",
+          "outcomePrices": "[\"0.4400\",\"0.5400\"]",
+          "title": "Team Europe",
+          "titleShort": "Team Europe",
+          "marketSides": [
+            { "description": "Yes", "price": "0.4400", "long": true },
+            { "description": "No", "price": "0.5400", "long": false }
+          ]
+        },
+        {
+          "slug": "tec-pga-ryder-2027-09-19-w-tie",
+          "question": "2027 Ryder Cup Winner",
+          "outcomes": "[\"No\",\"Yes\"]",
+          "outcomePrices": "[\"0.0200\",\"0.1300\"]",
+          "title": "Tie",
+          "titleShort": "Tie",
+          "marketSides": [
+            { "description": "Yes", "price": "0.0200", "long": true },
+            { "description": "No", "price": "0.1300", "long": false }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pga-masttour-2027-04-08-top5",
+      "title": "Masters Tournament Top 5",
+      "seriesSlug": "masttour",
+      "startDate": "2027-04-08T00:00:00Z",
+      "closed": false,
+      "active": true,
+      "tags": [
+        { "id": "20", "label": "Golf", "slug": "golf" },
+        { "id": "895", "label": "PGA", "slug": "pga" }
+      ],
+      "markets": [
+        {
+          "slug": "tec-pga-masttour-2027-04-08-top5-sco",
+          "question": "2027 Masters Tournament Top 5",
+          "outcomes": "[\"Yes\",\"No\"]",
+          "outcomePrices": "[\"0.40\",\"0.60\"]",
+          "title": "Scottie Scheffler",
+          "titleShort": "Scottie Scheffler"
         }
       ]
     },

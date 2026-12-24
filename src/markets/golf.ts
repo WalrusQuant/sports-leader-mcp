@@ -184,15 +184,31 @@ export function golfHits(event: GolfEvent, query: string): boolean {
 
 export function golfSlugKind(slug: string): string {
   const text = slug.toLowerCase();
-  if (text.includes("top5") || text.includes("top-5")) return "top5";
-  if (text.includes("top10") || text.includes("top-10")) return "top10";
-  if (text.includes("top20") || text.includes("top-20")) return "top20";
-  if (text.includes("top40") || text.includes("top-40")) return "top40";
-  if (text.includes("make-the-cut") || text.includes("make-cut") || text.includes("makecut")) return "make_cut";
-  if (text.includes("round-leader") || text.includes("round1leader") || text.includes("first-round-leader")) return "round_leader";
-  if (text.includes("h2h") || text.includes("head-to-head")) return "h2h";
-  if (text.includes("3-ball") || text.includes("3ball")) return "3ball";
+  if (text.includes("top5") || text.includes("top-5") || text.includes("top 5")) return "top5";
+  if (text.includes("top10") || text.includes("top-10") || text.includes("top 10")) return "top10";
+  if (text.includes("top20") || text.includes("top-20") || text.includes("top 20")) return "top20";
+  if (text.includes("top40") || text.includes("top-40") || text.includes("top 40")) return "top40";
+  if (text.includes("make-the-cut") || text.includes("make-cut") || text.includes("makecut") || text.includes("make the cut")) {
+    return "make_cut";
+  }
+  if (text.includes("round-leader") || text.includes("round1leader") || text.includes("first-round-leader") || text.includes("round leader")) {
+    return "round_leader";
+  }
+  if (text.includes("h2h") || text.includes("head-to-head") || text.includes("head to head")) return "h2h";
+  if (text.includes("3-ball") || text.includes("3ball") || text.includes("3 ball")) return "3ball";
   if (text.includes("winner") || text.includes("champion")) return "winner";
+  return "other";
+}
+
+/** Polymarket US golf kind from slug, title, and the `-w` winner suffix. */
+export function usGolfKind(event: { slug?: unknown; title?: unknown }): string {
+  const slug = String(event.slug ?? "");
+  const title = String(event.title ?? "");
+  const fromSlug = golfSlugKind(slug);
+  if (fromSlug !== "other") return fromSlug;
+  const fromTitle = golfSlugKind(title);
+  if (fromTitle !== "other") return fromTitle;
+  if (slug.toLowerCase().endsWith("-w")) return "winner";
   return "other";
 }
 

@@ -34,12 +34,14 @@ import {
   datesNear,
   fightHits,
   fightPairMatch,
+  gammaFightOnDate,
   isGammaFightSlug,
   isUsFightEvent,
   namesFromGammaTeams,
   namesFromTitle,
   usEventDate,
   usFightNames,
+  usFightOnDate,
   type FightEvent,
 } from "./combat.js";
 import {
@@ -51,6 +53,7 @@ import {
   golfTourOf,
   isLivText,
   tglNames,
+  usGolfKind,
   usGolfNames,
   type GolfEvent,
 } from "./golf.js";
@@ -363,7 +366,7 @@ function filterGammaField(events: GammaEvent[], league: LeagueMarketConfig, date
     }
     if (kind === "fight") {
       if (!isGammaFightSlug(league.gammaSport, event.slug)) return false;
-      if (date) return gammaEventOnDate(event, date) || datesNear(event.eventDate, date) || (event.startTime ? utcDate(event.startTime) === date : false);
+      if (date) return gammaFightOnDate(event, date);
       return gammaEventIsCurrent(event, now);
     }
     return false;
@@ -479,10 +482,17 @@ async function listUsGolf(league: LeagueMarketConfig): Promise<Record<string, un
   return events;
 }
 
-function golfOutcomePrice(market: Record<string, unknown>): number | null {
+export function golfOutcomePrice(market: Record<string, unknown>): number | null {
+  const sides = Array.isArray(market.marketSides) ? market.marketSides.map(asRecord) : [];
+  const yesSide = sides.find((side) => String(side.description ?? "").toLowerCase() === "yes")
+    ?? sides.find((side) => side.long === true);
+  if (yesSide) return money(yesSide.price ?? yesSide.quote);
   const outcomes = decodeGammaStringList(market.outcomes);
   const prices = decodeGammaStringList(market.outcomePrices);
   const yes = outcomes.findIndex((name) => name.toLowerCase() === "yes");
+  const no = outcomes.findIndex((name) => name.toLowerCase() === "no");
+  // US outcomePrices stay Yes-then-No even when outcomes is ["No", "Yes"].
+  if (yes >= 0 && no >= 0 && outcomes[0]?.toLowerCase() === "no") return dollarPrice(prices[0]);
   if (yes >= 0) return dollarPrice(prices[yes]);
   return dollarPrice(prices[0]);
 }
@@ -527,13 +537,19 @@ export async function getFieldPolymarketMarkets(args: {
       if (kind === "golf") {
         let events = await listUsGolf(args.league);
         events = events.filter((event) => event.closed !== true && !isLivText(String(event.slug ?? "")) && !isLivText(String(event.title ?? "")));
+        events = events.filter((event) => {
+          const kindWanted = usGolfKind(event);
+          if (market === "winner") return kindWanted === "winner" || kindWanted === "other";
+          return kindWanted === market;
+        });
         if (date) events = events.filter((event) => usEventDate(event) === date || String(event.slug ?? "").includes(date) || datesNear(usEventDate(event), date, 7));
         if (args.team) events = events.filter((event) => anyPersonHits([String(event.title ?? ""), ...usGolfNames(event)], args.team ?? ""));
         const built = [];
         for (const event of events) {
+          const eventHit = Boolean(args.team && anyPersonHits([String(event.title ?? ""), String(event.slug ?? "")], args.team));
           const markets = (Array.isArray(event.markets) ? event.markets.map(asRecord) : []).filter((marketRow) => {
-            if (!args.team) return true;
-            return anyPersonHits([String(marketRow.title ?? ""), String(marketRow.titleShort ?? "")], args.team ?? "");
+            if (!args.team || eventHit) return true;
+            return anyPersonHits([String(marketRow.title ?? ""), String(marketRow.titleShort ?? ""), String(marketRow.question ?? "")], args.team ?? "");
           });
           const quoted = [];
           for (const marketRow of markets) {
@@ -566,8 +582,10 @@ export async function getFieldPolymarketMarkets(args: {
       if (kind === "tgl") events = events.filter((event) => String(event.slug ?? "").startsWith("tgl-"));
       if (date) {
         events = events.filter((event) => {
+          if (kind === "fight") return usFightOnDate(event, date);
           const start = typeof event.startDate === "string" ? event.startDate : "";
-          return usEventDate(event) === date || (start ? easternDate(start) === date || utcDate(start) === date : false) || datesNear(usEventDate(event), date);
+          if (start) return easternDate(start) === date;
+          return usEventDate(event) === date || String(event.slug ?? "").includes(date);
         });
       }
       if (args.team) {

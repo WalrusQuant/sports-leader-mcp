@@ -223,7 +223,8 @@ export function normalizeMarketType(input?: string): { key: string; gamma: strin
     return { key: "winner", gamma: "moneyline" };
   }
   if (value === "spread" || value === "spreads") return { key: "spread", gamma: "spreads" };
-  if (value === "total" || value === "totals" || value === "rounds") return { key: value === "rounds" ? "rounds" : "total", gamma: "totals" };
+  if (value === "total" || value === "totals") return { key: "total", gamma: "totals" };
+  if (value === "rounds") return { key: "rounds", gamma: "rounds" };
   if (value === "3ball" || value === "3_ball" || value === "three_ball") return { key: "3ball", gamma: "3ball" };
   if (value === "top5" || value === "top_5") return { key: "top5", gamma: "top5" };
   if (value === "top10" || value === "top_10") return { key: "top10", gamma: "top10" };
