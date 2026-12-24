@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "2026-pnc-championship-winner",
+    "title": "PGA Tour: PNC Championship Winner",
+    "eventDate": null,
+    "startTime": null,
+    "usId": null,
+    "closed": true,
+    "active": true,
+    "teams": null
+  },
+  {
+    "slug": "2026-hero-world-challenge-first-round-leader",
+    "title": "PGA Tour: Hero World Challenge First Round Leader",
+    "eventDate": "2026-12-02",
+    "startTime": "2026-12-03T00:00:00Z",
+    "usId": null,
+    "closed": true,
+    "active": true,
+    "teams": null
+  },
+  {
+    "slug": "2026-hero-world-challenge-winner",
+    "title": "PGA Tour: Hero World Challenge Winner",
+    "eventDate": "2026-12-02",
+    "startTime": "2026-12-03T00:00:00Z",
+    "usId": null,
+    "closed": true,
+    "active": true,
+    "teams": null
+  },
+  {
+    "slug": "2027-masters-tournament-winner",
+    "title": "PGA Tour: Masters Tournament Winner",
+    "eventDate": "2027-04-08",
+    "startTime": "2027-04-08T04:00:00Z",
+    "usId": null,
+    "closed": false,
+    "active": true,
+    "teams": null
+  },
+  {
+    "slug": "2027-masters-tournament-top5",
+    "title": "PGA Tour: Masters Tournament Top 5",
+    "eventDate": "2027-04-08",
+    "startTime": "2027-04-08T04:00:00Z",
+    "usId": null,
+    "closed": false,
+    "active": true,
+    "teams": null
+  }
+]

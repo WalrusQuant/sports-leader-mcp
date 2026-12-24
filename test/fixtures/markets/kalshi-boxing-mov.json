@@ -1,0 +1,101 @@
+{
+  "markets": [
+    {
+      "ticker": "KXBOXINGMOV-26DEC24CAMEROMAYER-MAYER-KOTKODQ",
+      "event_ticker": "KXBOXINGMOV-26DEC24CAMEROMAYER",
+      "title": "Mikaela Mayer wins by KO/TKO/DQ",
+      "yes_sub_title": "Mikaela Mayer by KO/TKO/DQ",
+      "yes_bid_dollars": "0.0100",
+      "yes_ask_dollars": "0.0300",
+      "no_bid_dollars": "0.9700",
+      "no_ask_dollars": "0.9900",
+      "last_price_dollars": "0.0200",
+      "status": "active"
+    },
+    {
+      "ticker": "KXBOXINGMOV-26DEC24CAMEROMAYER-MAYER-DEC",
+      "event_ticker": "KXBOXINGMOV-26DEC24CAMEROMAYER",
+      "title": "Mikaela Mayer wins by decision",
+      "yes_sub_title": "Mikaela Mayer by Decision",
+      "yes_bid_dollars": "0.0300",
+      "yes_ask_dollars": "0.0600",
+      "no_bid_dollars": "0.9400",
+      "no_ask_dollars": "0.9700",
+      "last_price_dollars": "0.0700",
+      "status": "active"
+    },
+    {
+      "ticker": "KXBOXINGMOV-26DEC24CAMEROMAYER-DRAW",
+      "event_ticker": "KXBOXINGMOV-26DEC24CAMEROMAYER",
+      "title": "Fight ends in a draw/no contest",
+      "yes_sub_title": "Draw/No Contest",
+      "yes_bid_dollars": "0.0500",
+      "yes_ask_dollars": "0.0700",
+      "no_bid_dollars": "0.9300",
+      "no_ask_dollars": "0.9500",
+      "last_price_dollars": "0.0500",
+      "status": "active"
+    },
+    {
+      "ticker": "KXBOXINGMOV-26DEC24CAMEROMAYER-CAMERO-KOTKODQ",
+      "event_ticker": "KXBOXINGMOV-26DEC24CAMEROMAYER",
+      "title": "Chantelle Cameron wins by KO/TKO/DQ",
+      "yes_sub_title": "Chantelle Cameron by KO/TKO/DQ",
+      "yes_bid_dollars": "0.0100",
+      "yes_ask_dollars": "0.0300",
+      "no_bid_dollars": "0.9700",
+      "no_ask_dollars": "0.9900",
+      "last_price_dollars": "0.0300",
+      "status": "active"
+    },
+    {
+      "ticker": "KXBOXINGMOV-26DEC24CAMEROMAYER-CAMERO-DEC",
+      "event_ticker": "KXBOXINGMOV-26DEC24CAMEROMAYER",
+      "title": "Chantelle Cameron wins by decision",
+      "yes_sub_title": "Chantelle Cameron by Decision",
+      "yes_bid_dollars": "0.8900",
+      "yes_ask_dollars": "0.9100",
+      "no_bid_dollars": "0.0900",
+      "no_ask_dollars": "0.1100",
+      "last_price_dollars": "0.9000",
+      "status": "active"
+    },
+    {
+      "ticker": "KXBOXINGMOV-26DEC24PAULDOUMBE-PAUL-KOTKODQ",
+      "event_ticker": "KXBOXINGMOV-26DEC24PAULDOUMBE",
+      "title": "Jake Paul wins by KO/TKO/DQ",
+      "yes_sub_title": "Jake Paul by KO/TKO/DQ",
+      "yes_bid_dollars": "0.2800",
+      "yes_ask_dollars": "0.2900",
+      "no_bid_dollars": "0.7100",
+      "no_ask_dollars": "0.7200",
+      "last_price_dollars": "0.2900",
+      "status": "active"
+    },
+    {
+      "ticker": "KXBOXINGMOV-26DEC24PAULDOUMBE-PAUL-DEC",
+      "event_ticker": "KXBOXINGMOV-26DEC24PAULDOUMBE",
+      "title": "Jake Paul wins by decision",
+      "yes_sub_title": "Jake Paul by Decision",
+      "yes_bid_dollars": "0.4500",
+      "yes_ask_dollars": "0.4600",
+      "no_bid_dollars": "0.5400",
+      "no_ask_dollars": "0.5500",
+      "last_price_dollars": "0.4600",
+      "status": "active"
+    },
+    {
+      "ticker": "KXBOXINGMOV-26DEC24PAULDOUMBE-DRAW",
+      "event_ticker": "KXBOXINGMOV-26DEC24PAULDOUMBE",
+      "title": "Fight ends in a draw/no contest",
+      "yes_sub_title": "Draw/No Contest",
+      "yes_bid_dollars": "0.0200",
+      "yes_ask_dollars": "0.0300",
+      "no_bid_dollars": "0.9700",
+      "no_ask_dollars": "0.9800",
+      "last_price_dollars": "0.0300",
+      "status": "active"
+    }
+  ],
+  "cursor": ""
+}

@@ -70,11 +70,11 @@ Keyless. No API key is read or sent. Kalshi, Polymarket, and Polymarket US are r
 
 | Tool | Description |
 |------|-------------|
-| `get_kalshi_markets` | Open Kalshi markets for a league (`winner`, `spread`, or `total`). Prices are the dollar fields. `includeBook` adds the top of book. |
+| `get_kalshi_markets` | Open Kalshi markets for a league (`winner`, `spread`, or `total`; golf and fight props use their own market names). Prices are the dollar fields. `includeBook` adds the top of book. |
 | `get_polymarket_markets` | Polymarket global and Polymarket US, each labelled. Default market is the moneyline. |
 | `get_market_odds` | Match one ESPN game to all three venues. Includes `fetchedAt` and `matchedBy`. |
 
-Supported leagues: NFL, NBA, MLB, NHL, college football, men's college basketball, women's college basketball. Team codes differ (Wisconsin is `WIS` on Kalshi and `wisc` on Polymarket). Kalshi tickers keep the original scheduled date when a game is postponed. Polymarket global slugs use the UTC date; the US slug is `aec-` plus Gamma's `usId` (local date).
+Supported leagues: NFL, NBA, MLB, NHL, college football, men's college basketball, women's college basketball, PGA Tour, LPGA, DP World Tour, TGL, boxing, UFC, and PFL. LIV is not included. Team codes differ (Wisconsin is `WIS` on Kalshi and `wisc` on Polymarket). Golf, boxing, and MMA match on names. Kalshi tickers keep the original scheduled date when a game is postponed. Polymarket global slugs use the UTC date; the US slug is `aec-` plus Gamma's `usId` (local date).
 
 ### Teams
 | Tool | Description |

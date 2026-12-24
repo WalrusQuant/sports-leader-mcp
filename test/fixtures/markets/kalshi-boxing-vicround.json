@@ -1,0 +1,77 @@
+{
+  "markets": [
+    {
+      "ticker": "KXBOXINGVICROUND-26DEC24PAULDOUMBE-PAULR7TO8",
+      "event_ticker": "KXBOXINGVICROUND-26DEC24PAULDOUMBE",
+      "title": "Will Jake Paul win the Jake Paul vs. Cedric Doumbe Boxing fight in Rounds 7\u20138",
+      "yes_sub_title": "Jake Paul to win in Rounds 7\u20138",
+      "yes_bid_dollars": "0.0700",
+      "yes_ask_dollars": "0.0800",
+      "no_bid_dollars": "0.9200",
+      "no_ask_dollars": "0.9300",
+      "last_price_dollars": "0.0800",
+      "status": "active"
+    },
+    {
+      "ticker": "KXBOXINGVICROUND-26DEC24PAULDOUMBE-PAULR5TO6",
+      "event_ticker": "KXBOXINGVICROUND-26DEC24PAULDOUMBE",
+      "title": "Will Jake Paul win the Jake Paul vs. Cedric Doumbe Boxing fight in Rounds 5\u20136",
+      "yes_sub_title": "Jake Paul to win in Rounds 5\u20136",
+      "yes_bid_dollars": "0.0900",
+      "yes_ask_dollars": "0.1000",
+      "no_bid_dollars": "0.9000",
+      "no_ask_dollars": "0.9100",
+      "last_price_dollars": "0.1000",
+      "status": "active"
+    },
+    {
+      "ticker": "KXBOXINGVICROUND-26DEC24PAULDOUMBE-PAULR3TO4",
+      "event_ticker": "KXBOXINGVICROUND-26DEC24PAULDOUMBE",
+      "title": "Will Jake Paul win the Jake Paul vs. Cedric Doumbe Boxing fight in Rounds 3\u20134",
+      "yes_sub_title": "Jake Paul to win in Rounds 3\u20134",
+      "yes_bid_dollars": "0.0600",
+      "yes_ask_dollars": "0.0800",
+      "no_bid_dollars": "0.9200",
+      "no_ask_dollars": "0.9400",
+      "last_price_dollars": "0.0800",
+      "status": "active"
+    },
+    {
+      "ticker": "KXBOXINGVICROUND-26DEC24PAULDOUMBE-PAULR1TO2",
+      "event_ticker": "KXBOXINGVICROUND-26DEC24PAULDOUMBE",
+      "title": "Will Jake Paul win the Jake Paul vs. Cedric Doumbe Boxing fight in Rounds 1\u20132",
+      "yes_sub_title": "Jake Paul to win in Rounds 1\u20132",
+      "yes_bid_dollars": "0.0600",
+      "yes_ask_dollars": "0.0700",
+      "no_bid_dollars": "0.9300",
+      "no_ask_dollars": "0.9400",
+      "last_price_dollars": "0.0700",
+      "status": "active"
+    },
+    {
+      "ticker": "KXBOXINGVICROUND-26DEC24PAULDOUMBE-OTHER",
+      "event_ticker": "KXBOXINGVICROUND-26DEC24PAULDOUMBE",
+      "title": "Will either competitor win the Jake Paul vs. Cedric Doumbe fight by decision or the fight result in a draw/no contest",
+      "yes_sub_title": "Decision / Draw / No Contest",
+      "yes_bid_dollars": "0.5600",
+      "yes_ask_dollars": "0.5700",
+      "no_bid_dollars": "0.4300",
+      "no_ask_dollars": "0.4400",
+      "last_price_dollars": "0.5600",
+      "status": "active"
+    },
+    {
+      "ticker": "KXBOXINGVICROUND-26DEC24PAULDOUMBE-DOUMBER7TO8",
+      "event_ticker": "KXBOXINGVICROUND-26DEC24PAULDOUMBE",
+      "title": "Will Cedric Doumbe win the Jake Paul vs. Cedric Doumbe Boxing fight in Rounds 7\u20138",
+      "yes_sub_title": "Cedric Doumbe to win in Rounds 7\u20138",
+      "yes_bid_dollars": "0.0200",
+      "yes_ask_dollars": "0.0400",
+      "no_bid_dollars": "0.9600",
+      "no_ask_dollars": "0.9800",
+      "last_price_dollars": "0.0400",
+      "status": "active"
+    }
+  ],
+  "cursor": ""
+}

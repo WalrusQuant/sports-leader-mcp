@@ -1,0 +1,42 @@
+{
+  "events": [
+    {
+      "slug": "boxing-jakpau-ceddou-2026-12-25",
+      "title": "Jake Paul vs. Cedric Doumbe",
+      "startDate": "2026-12-24T23:00:00Z",
+      "endDate": "2026-12-25T04:59:00Z",
+      "closed": false,
+      "active": true,
+      "markets": [
+        {
+          "slug": "aec-boxing-jakpau-ceddou-2026-12-25",
+          "question": "Who will win in the upcoming boxing event Jake Paul vs Cedric Doumbe scheduled for December 25, 2026 at 1:00 AM UTC?",
+          "marketType": "moneyline",
+          "sportsMarketType": "boxing_match_winner",
+          "outcomes": "[\"Jake Paul\",\"Cedric Doumbe\"]",
+          "outcomePrices": "[\"0.7500\",\"0.7600\"]",
+          "title": "Jake Paul vs Cedric Doumbe"
+        }
+      ]
+    },
+    {
+      "slug": "boxing-chacam-mikmay-2026-12-24",
+      "title": "Chantelle Cameron vs. Mikaela Mayer",
+      "startDate": "2026-12-24T21:00:00Z",
+      "endDate": "2026-12-25T04:59:00Z",
+      "closed": false,
+      "active": true,
+      "markets": [
+        {
+          "slug": "aec-boxing-chacam-mikmay-2026-12-24",
+          "question": "Who will win in the upcoming boxing event Chantelle Cameron vs Mikaela Mayer scheduled for December 24, 2026 at 7:00 PM UTC?",
+          "marketType": "moneyline",
+          "sportsMarketType": "boxing_match_winner",
+          "outcomes": "[\"Chantelle Cameron\",\"Mikaela Mayer\"]",
+          "outcomePrices": "[\"0.9200\",\"0.9300\"]",
+          "title": "Chantelle Cameron vs Mikaela Mayer"
+        }
+      ]
+    }
+  ]
+}

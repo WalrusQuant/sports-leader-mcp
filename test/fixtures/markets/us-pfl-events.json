@@ -1,0 +1,42 @@
+{
+  "events": [
+    {
+      "slug": "pfl-mosned-osaels-2026-10-02",
+      "title": "Mostafa Rashed Neda vs Osama El Saidy",
+      "startDate": "2026-10-02T14:00:00Z",
+      "endDate": "2026-10-02T23:59:00Z",
+      "closed": false,
+      "active": true,
+      "markets": [
+        {
+          "slug": "aec-pfl-mosned-osaels-2026-10-02-mosned-osaels",
+          "question": "Mostafa Rashed Neda vs Osama El Saidy",
+          "marketType": "moneyline",
+          "sportsMarketType": "moneyline",
+          "outcomes": "[\"Mostafa Rashed Neda\",\"Osama El Saidy\"]",
+          "outcomePrices": "[\"1\",\"0\"]",
+          "title": "Mostafa Rashed Neda vs Osama El Saidy"
+        }
+      ]
+    },
+    {
+      "slug": "pfl-baddia-hazkay-2026-10-02",
+      "title": "Badreddine Diani vs Hazem Kayyali",
+      "startDate": "2026-10-02T14:00:00Z",
+      "endDate": "2026-10-02T23:59:00Z",
+      "closed": true,
+      "active": false,
+      "markets": [
+        {
+          "slug": "aec-pfl-baddia-hazkay-2026-10-02-baddia-hazkay",
+          "question": "Badreddine Diani vs Hazem Kayyali",
+          "marketType": "moneyline",
+          "sportsMarketType": "moneyline",
+          "outcomes": "[\"Badreddine Diani\",\"Hazem Kayyali\"]",
+          "outcomePrices": "[\"1\",\"0\"]",
+          "title": "Badreddine Diani vs Hazem Kayyali"
+        }
+      ]
+    }
+  ]
+}

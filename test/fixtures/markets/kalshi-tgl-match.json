@@ -1,0 +1,53 @@
+{
+  "markets": [
+    {
+      "ticker": "KXTGLMATCH-27FEB09NYJL-NY",
+      "event_ticker": "KXTGLMATCH-27FEB09NYJL",
+      "title": "Will New York Golf Club win the New York Golf Club vs Jupiter Links Golf Club match?",
+      "yes_sub_title": "New York Golf Club",
+      "yes_bid_dollars": "0.5500",
+      "yes_ask_dollars": "0.6200",
+      "no_bid_dollars": "0.3800",
+      "no_ask_dollars": "0.4500",
+      "last_price_dollars": "0.0000",
+      "status": "active"
+    },
+    {
+      "ticker": "KXTGLMATCH-27FEB09NYJL-JL",
+      "event_ticker": "KXTGLMATCH-27FEB09NYJL",
+      "title": "Will Jupiter Links Golf Club win the New York Golf Club vs Jupiter Links Golf Club match?",
+      "yes_sub_title": "Jupiter Links Golf Club",
+      "yes_bid_dollars": "0.3600",
+      "yes_ask_dollars": "0.4300",
+      "no_bid_dollars": "0.5700",
+      "no_ask_dollars": "0.6400",
+      "last_price_dollars": "0.0000",
+      "status": "active"
+    },
+    {
+      "ticker": "KXTGLMATCH-27JAN31ADBC-BC",
+      "event_ticker": "KXTGLMATCH-27JAN31ADBC",
+      "title": "Will Boston Common Golf win the Atlanta Drive GC vs Boston Common Golf match?",
+      "yes_sub_title": "Boston Common Golf",
+      "yes_bid_dollars": "0.4800",
+      "yes_ask_dollars": "0.5500",
+      "no_bid_dollars": "0.4500",
+      "no_ask_dollars": "0.5200",
+      "last_price_dollars": "0.0000",
+      "status": "active"
+    },
+    {
+      "ticker": "KXTGLMATCH-27JAN31ADBC-AD",
+      "event_ticker": "KXTGLMATCH-27JAN31ADBC",
+      "title": "Will Atlanta Drive GC win the Atlanta Drive GC vs Boston Common Golf match?",
+      "yes_sub_title": "Atlanta Drive GC",
+      "yes_bid_dollars": "0.4300",
+      "yes_ask_dollars": "0.5000",
+      "no_bid_dollars": "0.5000",
+      "no_ask_dollars": "0.5700",
+      "last_price_dollars": "0.0000",
+      "status": "active"
+    }
+  ],
+  "cursor": ""
+}

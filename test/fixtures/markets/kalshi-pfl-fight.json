@@ -1,0 +1,53 @@
+{
+  "markets": [
+    {
+      "ticker": "KXMMAFIGHT-26DEC19ABDOURBINDER-BINDER",
+      "event_ticker": "KXMMAFIGHT-26DEC19ABDOURBINDER",
+      "title": "Andreeas Binder wins",
+      "yes_sub_title": "Andreeas Binder",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.0100",
+      "status": "finalized"
+    },
+    {
+      "ticker": "KXMMAFIGHT-26DEC19ABDOURBINDER-ABDOUR",
+      "event_ticker": "KXMMAFIGHT-26DEC19ABDOURBINDER",
+      "title": "Abdoul Abdouraguimov wins",
+      "yes_sub_title": "Abdoul Abdouraguimov",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.9900",
+      "status": "finalized"
+    },
+    {
+      "ticker": "KXMMAFIGHT-26DEC19EDWARDBOUAFI-EDWARD",
+      "event_ticker": "KXMMAFIGHT-26DEC19EDWARDBOUAFI",
+      "title": "Fabian Edwards wins",
+      "yes_sub_title": "Fabian Edwards",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.9900",
+      "status": "finalized"
+    },
+    {
+      "ticker": "KXMMAFIGHT-26DEC19EDWARDBOUAFI-BOUAFI",
+      "event_ticker": "KXMMAFIGHT-26DEC19EDWARDBOUAFI",
+      "title": "Ilian Bouafia wins",
+      "yes_sub_title": "Ilian Bouafia",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.0100",
+      "status": "finalized"
+    }
+  ],
+  "cursor": ""
+}

@@ -1,0 +1,37 @@
+{
+  "marketData": {
+    "marketSlug": "aec-ufc-chaoli-dielop-2026-12-12",
+    "currentPx": {
+      "value": "0.0100",
+      "currency": "USD"
+    },
+    "lastTradePx": {
+      "value": "0.0100",
+      "currency": "USD"
+    },
+    "settlementPx": {
+      "value": "0.0000",
+      "currency": "USD"
+    },
+    "sharesTraded": "7267896.5800",
+    "openInterest": "0.0000",
+    "bestAsk": null,
+    "bestBid": null,
+    "askDepth": 0,
+    "bidDepth": 0,
+    "lastPriceSample": {
+      "longPx": {
+        "value": "0.0100",
+        "currency": "USD"
+      },
+      "shortPx": {
+        "value": "0.99",
+        "currency": "USD"
+      },
+      "ts": "2026-12-13T04:58:15.349763541Z"
+    },
+    "state": "MARKET_STATE_EXPIRED",
+    "bidShares": "0",
+    "askShares": "0"
+  }
+}

@@ -10,14 +10,14 @@ const leagueParam = z
   .min(1)
   .describe(
     `League slug with a fixed Kalshi series and Polymarket series id: ${supportedLeagueList()}. ` +
-      "Short keys cfb, cbb, and cwbb are accepted. Team codes differ across ESPN, Kalshi, and Polymarket; matching uses the alias table.",
+      "Short keys cfb, cbb, cwbb, dpwt, and mma are accepted. Team codes differ across ESPN, Kalshi, and Polymarket; matching uses the alias table. Golf, boxing, and MMA match on names. LIV is not included.",
   );
 
 const teamParam = z
   .string()
   .min(1)
   .optional()
-  .describe("Team abbreviation or name. ESPN, Kalshi, and Polymarket codes are matched through the alias table.");
+  .describe("Team abbreviation or name, or a fighter, golfer, or club name. ESPN, Kalshi, and Polymarket codes are matched through the alias table.");
 
 const bookParam = z
   .boolean()
@@ -31,15 +31,22 @@ export const getKalshiMarketsTool = defineTool({
   name: "get_kalshi_markets",
   title: "Get Kalshi markets",
   description:
-    "Keyless Kalshi prices for one league. No API key. market is winner (default), spread, or total. " +
-    "Prices are the *_dollars fields. Event tickers encode the original scheduled date plus away and home codes; postponed games keep that date. " +
+    "Keyless Kalshi prices for one league. No API key. market is winner (default), spread, or total for team sports. " +
+    "Golf also accepts top5, top10, top20, top40, make_cut, round_leader, h2h, and 3ball. " +
+    "Boxing and MMA also accept method_of_victory, method_of_finish, go_the_distance, rounds, and round_of_victory. " +
+    "Prices are the *_dollars fields. Team event tickers encode the original scheduled date plus away and home codes; postponed games keep that date. " +
+    "Fight tickers use fighter codes, and a draw or no-contest is its own outcome. Golf outrights are one market per golfer. " +
     "Spread suffixes may end in the line (NOP9). Team names and nicknames are returned with the codes. " +
     "Pass includeBook for the top of book, where the yes ask is 1 minus the best no bid.",
   inputShape: {
     league: leagueParam,
     date: dateSchema,
     team: teamParam,
-    market: z.enum(["winner", "spread", "total"]).optional().describe("winner (moneyline, default), spread, or total."),
+    market: z
+      .string()
+      .min(1)
+      .optional()
+      .describe("winner (default), spread, or total. Golf: top5, top10, top20, top40, make_cut, round_leader, h2h, 3ball. Fights: method_of_victory, method_of_finish, go_the_distance, rounds, round_of_victory."),
     includeBook: bookParam,
   },
   outputSchema: kalshiMarketsOutput,
@@ -63,7 +70,7 @@ export const getPolymarketMarketsTool = defineTool({
       .string()
       .min(1)
       .optional()
-      .describe("Gamma sportsMarketType. moneyline (default), spreads, totals, or another type such as first_half_moneyline. winner/spread/total are accepted."),
+      .describe("Gamma sportsMarketType. moneyline (default), spreads, totals, or another type such as first_half_moneyline. winner/spread/total are accepted. Golf outrights use winner, top5, top10, top20, top40, make_cut, and round_leader. Fight props use ufc_method_of_victory, ufc_method_of_finish, ufc_go_the_distance, and ufc_round_of_victory."),
     venue: z
       .enum(["both", "polymarket", "polymarket_us"])
       .optional()
@@ -83,6 +90,7 @@ export const getMarketOddsTool = defineTool({
     "fetchedAt is when the response was built. matchedBy says how the ESPN game and each venue were matched. " +
     "Pass eventId from get_scoreboard, or team and date. A team must match one game; more than one match asks for eventId. " +
     "Home and away may be listed in either order (neutral sites). Prices stay on the team, not the side. " +
+    "UFC matches a fight competition on the card by fighter name. Boxing, PFL, golf, and TGL have no ESPN fight or tournament odds feed, so they match by name and date. " +
     "The US slug is aec- plus Gamma usId, or a constructed aec-{sport}-{away}-{home}-{eventDate} when usId is missing.",
   inputShape: {
     sport: sportSchema,

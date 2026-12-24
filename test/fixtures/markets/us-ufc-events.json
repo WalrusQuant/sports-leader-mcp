@@ -1,0 +1,22 @@
+{
+  "events": [
+    {
+      "slug": "ufc-chaoli-dielop-2026-12-12",
+      "title": "Charles Oliveira vs. Diego Lopes",
+      "startDate": "2026-12-12T22:00:00Z",
+      "endDate": "2026-12-13T04:59:00Z",
+      "closed": false,
+      "active": true,
+      "markets": [
+        {
+          "slug": "aec-ufc-chaoli-dielop-2026-12-12",
+          "question": "Charles Oliveira vs. Diego Lopes",
+          "marketType": "moneyline",
+          "sportsMarketType": "moneyline",
+          "outcomes": "[\"Charles Oliveira\",\"Diego Lopes\"]",
+          "title": "Charles Oliveira vs. Diego Lopes"
+        }
+      ]
+    }
+  ]
+}

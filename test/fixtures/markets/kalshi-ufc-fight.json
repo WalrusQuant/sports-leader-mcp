@@ -1,0 +1,125 @@
+{
+  "markets": [
+    {
+      "ticker": "KXUFCFIGHT-26DEC12OLILOP-OLI",
+      "event_ticker": "KXUFCFIGHT-26DEC12OLILOP",
+      "title": "Charles Oliveira wins",
+      "yes_sub_title": "Charles Oliveira",
+      "yes_bid_dollars": "0.4200",
+      "yes_ask_dollars": "0.4400",
+      "no_bid_dollars": "0.5600",
+      "no_ask_dollars": "0.5800",
+      "last_price_dollars": "0.4300",
+      "status": "active"
+    },
+    {
+      "ticker": "KXUFCFIGHT-26DEC12OLILOP-LOP",
+      "event_ticker": "KXUFCFIGHT-26DEC12OLILOP",
+      "title": "Diego Lopes wins",
+      "yes_sub_title": "Diego Lopes",
+      "yes_bid_dollars": "0.5600",
+      "yes_ask_dollars": "0.5800",
+      "no_bid_dollars": "0.4200",
+      "no_ask_dollars": "0.4400",
+      "last_price_dollars": "0.5700",
+      "status": "active"
+    },
+    {
+      "ticker": "KXUFCFIGHT-26DEC12CONROJ-CON",
+      "event_ticker": "KXUFCFIGHT-26DEC12CONROJ",
+      "title": "Roque Conceicao wins",
+      "yes_sub_title": "Roque Conceicao",
+      "yes_bid_dollars": "0.6800",
+      "yes_ask_dollars": "0.7000",
+      "no_bid_dollars": "0.3000",
+      "no_ask_dollars": "0.3200",
+      "last_price_dollars": "0.6900",
+      "status": "active"
+    },
+    {
+      "ticker": "KXUFCFIGHT-26DEC12CONROJ-ROJ",
+      "event_ticker": "KXUFCFIGHT-26DEC12CONROJ",
+      "title": "Nilson Rojas wins",
+      "yes_sub_title": "Nilson Rojas",
+      "yes_bid_dollars": "0.3000",
+      "yes_ask_dollars": "0.3200",
+      "no_bid_dollars": "0.6800",
+      "no_ask_dollars": "0.7000",
+      "last_price_dollars": "0.3100",
+      "status": "active"
+    },
+    {
+      "ticker": "KXUFCFIGHT-26DEC12WELYAN-YAN",
+      "event_ticker": "KXUFCFIGHT-26DEC12WELYAN",
+      "title": "John Yannis wins",
+      "yes_sub_title": "John Yannis",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.9900",
+      "status": "finalized"
+    },
+    {
+      "ticker": "KXUFCFIGHT-26DEC12WELYAN-WEL",
+      "event_ticker": "KXUFCFIGHT-26DEC12WELYAN",
+      "title": "Malcolm Wellmaker wins",
+      "yes_sub_title": "Malcolm Wellmaker",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.0100",
+      "status": "finalized"
+    },
+    {
+      "ticker": "KXUFCFIGHT-26DEC12GREGOR-GRE",
+      "event_ticker": "KXUFCFIGHT-26DEC12GREGOR",
+      "title": "King Green wins",
+      "yes_sub_title": "King Green",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.0100",
+      "status": "finalized"
+    },
+    {
+      "ticker": "KXUFCFIGHT-26DEC12GREGOR-GOR",
+      "event_ticker": "KXUFCFIGHT-26DEC12GREGOR",
+      "title": "Jared Gordon wins",
+      "yes_sub_title": "Jared Gordon",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.9900",
+      "status": "finalized"
+    },
+    {
+      "ticker": "KXUFCFIGHT-26DEC05ADEKOP-KOP",
+      "event_ticker": "KXUFCFIGHT-26DEC05ADEKOP",
+      "title": "Roman Kopylov wins",
+      "yes_sub_title": "Roman Kopylov",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.9900",
+      "status": "finalized"
+    },
+    {
+      "ticker": "KXUFCFIGHT-26DEC05ADEKOP-ADE",
+      "event_ticker": "KXUFCFIGHT-26DEC05ADEKOP",
+      "title": "Israel Adesanya wins",
+      "yes_sub_title": "Israel Adesanya",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.0100",
+      "status": "finalized"
+    }
+  ],
+  "cursor": ""
+}

@@ -1,0 +1,544 @@
+{
+  "sports": [
+    {
+      "sport": "ufc",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/UFC-0de60b108f.png",
+      "resolution": "https://www.ufc.com/",
+      "ordering": "home",
+      "tags": "9",
+      "series": "8",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "boxing",
+      "image": "https://static.polymarket.us/images/new-category-icons/Icon-Boxing.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "418",
+      "series": "75",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "masters",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/golf.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "21",
+      "series": "14",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "rbcheri",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/golf.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "35",
+      "series": "29",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "danigolf",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/dpwt.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1002",
+      "series": "245",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "portclas",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lpga.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "807",
+      "series": "201",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "dubadese",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/dpwt.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "2472",
+      "series": "1250",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "bmwpgach",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/dpwt.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1040",
+      "series": "261",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "euromast",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/dpwt.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1005",
+      "series": "248",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "fmcham",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lpga.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "831",
+      "series": "211",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "iris",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/dpwt.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1006",
+      "series": "249",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "britmast",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/dpwt.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1004",
+      "series": "247",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "indiindi",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/liv.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "808",
+      "series": "202",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "cpkcwome",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lpga.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "809",
+      "series": "203",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "nexocham",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/dpwt.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1003",
+      "series": "246",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "nwarkach",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lpga.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1187",
+      "series": "277",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "defran",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/dpwt.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1069",
+      "series": "268",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "liv",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/liv.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "897",
+      "series": "271",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "lpga",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lpga.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "896",
+      "series": "272",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "dpwt",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/dpwt.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1077",
+      "series": "273",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "natichil",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/golf.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1333",
+      "series": "322",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "pureinsu",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/golf.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1334",
+      "series": "323",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "alfrdunh",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/dpwt.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1211",
+      "series": "285",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "compsolu",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/golf.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1335",
+      "series": "324",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "buiclpga",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lpga.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1318",
+      "series": "315",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "indicham",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/dpwt.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1317",
+      "series": "314",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "sascham",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/golf.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1339",
+      "series": "328",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "deespa",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/dpwt.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1255",
+      "series": "290",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "kornferr",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/golf.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1337",
+      "series": "326",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "consfury",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/golf.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1338",
+      "series": "327",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "mitselec",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/golf-v2.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "2473",
+      "series": "1251",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "lottcham",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lpga.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1212",
+      "series": "286",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "lehivall",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/golf.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1336",
+      "series": "325",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "bmwladic",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lpga.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1431",
+      "series": "373",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "maybcham",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lpga.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1561",
+      "series": "455",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "genecham",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/dpwt.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1430",
+      "series": "372",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "stifchar",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/golf.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1459",
+      "series": "389",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "ngnpfl",
+      "image": "",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1604",
+      "series": "479",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "pfl",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/pfl-4392d83bde57.png",
+      "resolution": "https://pflmma.com/",
+      "ordering": "home",
+      "tags": "1637",
+      "series": "498",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "cmegrouc",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lpga.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1824",
+      "series": "640",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "golfchan",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/golf.png",
+      "resolution": "manual",
+      "ordering": "home",
+      "tags": "2418",
+      "series": "1187",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "totojapa",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lpga.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1655",
+      "series": "562",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "abudhabc",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/dpwt.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1654",
+      "series": "561",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "simmbank",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/golf.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1580",
+      "series": "464",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "anni",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lpga.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1760",
+      "series": "575",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "pga",
+      "image": "",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1952",
+      "series": "715",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "austpgac",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/dpwt.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1938",
+      "series": "656",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "sonycham",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/golf-v2.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "2419",
+      "series": "1188",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "maur",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/dpwt.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "2102",
+      "series": "787",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "aust",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/dpwt.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1985",
+      "series": "742",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "nedbgolf",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/dpwt.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1986",
+      "series": "743",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "bahagolf",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/golf-v2.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "2458",
+      "series": "1247",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "dpworlch",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/dpwt.png",
+      "resolution": "",
+      "ordering": "home",
+      "tags": "1759",
+      "series": "574",
+      "isOperational": true,
+      "automaticResolution": false
+    },
+    {
+      "sport": "tgl",
+      "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/golf-v2.png",
+      "resolution": "https://tglgolf.com/",
+      "ordering": "home",
+      "tags": "2471",
+      "series": "1249",
+      "isOperational": true,
+      "automaticResolution": false
+    }
+  ]
+}

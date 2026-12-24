@@ -10,7 +10,7 @@ Open markets for one league.
 
 Parameters: `league`, optional `date` (`YYYYMMDD`), optional `team`, optional `market` (`winner` default, `spread`, `total`), optional `includeBook`, and `raw`.
 
-`winner` uses the game series (`KXNFLGAME`, `KXNBAGAME`, `KXMLBGAME`, `KXNHLGAME`, `KXNCAAFGAME`, `KXNCAAMBGAME`, `KXNCAAWBGAME`). Spreads and totals are the NFL and NBA series (`KXNFLSPREAD`, `KXNFLTOTAL`, `KXNBASPREAD`, `KXNBATOTAL`). The series list is fixed. The tool does not call Kalshi's sports series catalog.
+`winner` uses the game series (`KXNFLGAME`, `KXNBAGAME`, `KXMLBGAME`, `KXNHLGAME`, `KXNCAAFGAME`, `KXNCAAMBGAME`, `KXNCAAWBGAME`). Spreads and totals are the NFL and NBA series (`KXNFLSPREAD`, `KXNFLTOTAL`, `KXNBASPREAD`, `KXNBATOTAL`). Golf uses `KXPGATOUR`, `KXLPGATOUR`, and `KXDPWORLDTOUR`, plus PGA `KXPGATOP5`, `KXPGATOP10`, `KXPGATOP20`, `KXPGATOP40`, `KXPGAMAKECUT`, round-leader series, `KXPGAH2H`, and `KXPGA3BALL`. TGL uses `KXTGLMATCH`. Boxing uses `KXBOXING` and the MOV, distance, rounds, and victory-round series. UFC uses `KXUFCFIGHT` and its prop series. PFL uses `KXMMAFIGHT`. LIV is not included. The series list is fixed. The tool does not call Kalshi's sports series catalog.
 
 Prices are the `*_dollars` fields and are labelled `priceSource: "dollars"`. `includeBook` adds the top of book. Kalshi's book is bids only, so the yes ask is `1 - best no bid`, labelled `priceSource: "orderbook"`.
 
@@ -21,6 +21,8 @@ Event tickers look like `KXNFLGAME-26NOV15MINGB`: the original scheduled date, t
 Polymarket global (Gamma + CLOB) and Polymarket US.
 
 Parameters: `league`, optional `date`, optional `team`, optional `marketType` (default `moneyline`; `winner`, `spread`/`spreads`, and `total`/`totals` are accepted), optional `venue` (`both` default, `polymarket`, or `polymarket_us`), optional `includeBook`, and `raw`.
+
+Golf Gamma series are PGA `10976`, LPGA `12419`, and DP World Tour `12420`. Tournament events have no team list; each golfer is a Yes/No market. Polymarket US golf series are discovered from `/v1/sports` and LIV images are skipped. Boxing is Gamma series `12578` and US series `75`. UFC is Gamma series `38` and US series `8`. PFL is US series `498` only. TGL US series is `1249`. Fight matching uses fighter names, including when the US slug date is the UTC day.
 
 `venue=both` returns two labelled entries. Gamma `outcomes` and `clobTokenIds` are JSON strings and are decoded. Default prices are `gamma_outcome_prices`. `includeBook` uses the CLOB book and labels those prices `clob_book`. The buy-side `/price` endpoint is not used as an ask.
 
@@ -34,7 +36,7 @@ Parameters: `sport`, `league`, optional `eventId`, optional `team`, optional `da
 
 With no `eventId` and no `team`, the first game on the scoreboard is used. A team that matches more than one game returns an error asking for `eventId`. Matching uses team codes through the alias table and team names, and accepts either home/away order. Prices stay attached to the team. Men's and women's college basketball use the Division I scoreboard. Kalshi can match when the ticker date is the original date and ESPN has moved the game. Polymarket can match on `eventDate` even when the slug date is the UTC date.
 
-The winner/moneyline is the market compared here.
+The winner/moneyline is the market compared here. UFC `eventId` may be a fight competition id or, with a fighter name, the card id. Boxing, PFL, golf, and TGL match by name and date because ESPN has no odds feed for those listings.
 
 ```json
 {

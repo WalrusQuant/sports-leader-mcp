@@ -1,0 +1,26 @@
+{
+  "count": 1,
+  "items": [
+    {
+      "provider": {
+        "id": "100",
+        "name": "DraftKings"
+      },
+      "details": "R. Concei\u00e7\u00e3o -218",
+      "homeAthleteOdds": {
+        "favorite": true,
+        "moneyLine": -218,
+        "athlete": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5310567?lang=en&region=us"
+        }
+      },
+      "awayAthleteOdds": {
+        "favorite": false,
+        "moneyLine": 180,
+        "athlete": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5399264?lang=en&region=us"
+        }
+      }
+    }
+  ]
+}

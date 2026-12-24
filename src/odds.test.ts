@@ -122,6 +122,18 @@ test("three-way soccer market includes the draw; missing draw yields null with a
   assert.notEqual(noDraw.homeImpliedProb, null, "implied probability is still reported");
 });
 
+test("UFC athlete odds fill the home and away moneylines", () => {
+  const m = normalizeMarket({
+    provider: { id: "100", name: "DraftKings" },
+    details: "R. Conceicao -218",
+    homeAthleteOdds: { favorite: true, moneyLine: -218 },
+    awayAthleteOdds: { favorite: false, moneyLine: 180 },
+  });
+  assert.equal(m.homeMoneyLine, -218);
+  assert.equal(m.awayMoneyLine, 180);
+  assert.equal(m.noVigReason, null);
+});
+
 test("missing or blank lines produce nulls and a reason, never NaN", () => {
   const blank = normalizeMarket({ provider: { name: "X" }, homeTeamOdds: { moneyLine: "" }, awayTeamOdds: {} });
   assert.equal(blank.homeMoneyLine, null);

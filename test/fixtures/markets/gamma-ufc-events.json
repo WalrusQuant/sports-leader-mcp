@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "ufc-cha1-die4-2026-12-12",
+    "title": "UFC 335: Charles Oliveira vs. Diego Lopes (Lightweight, Main Card)",
+    "eventDate": "2026-12-12",
+    "startTime": "2026-12-12T22:00:00Z",
+    "usId": null,
+    "closed": false,
+    "active": true,
+    "teams": [
+      {
+        "id": 183222,
+        "name": "Charles Oliveira",
+        "league": "ufc",
+        "record": "37-12-0",
+        "logo": "https://polymarket-upload.s3.us-east-2.amazonaws.com/team_logos/mma/charles_oliveira.png",
+        "abbreviation": "cha1",
+        "createdAt": "2025-11-03T18:43:26.102035Z",
+        "updatedAt": "2026-05-14T03:40:51.46618Z",
+        "providerId": 140000045,
+        "color": "#128143",
+        "resolvedColor": {
+          "light": "#128143",
+          "dark": "#128143"
+        },
+        "ordering": "home"
+      },
+      {
+        "id": 187748,
+        "name": "Diego Lopes",
+        "league": "ufc",
+        "record": "29-8-0",
+        "logo": "https://polymarket-upload.s3.us-east-2.amazonaws.com/team_logos/mma/diego_lopes.png",
+        "abbreviation": "die4",
+        "createdAt": "2025-11-03T18:43:31.388138Z",
+        "updatedAt": "2026-06-02T05:19:28.156428Z",
+        "providerId": 140001199,
+        "color": "#D20A0A",
+        "resolvedColor": {
+          "light": "#D20A0A",
+          "dark": "#D20A0A"
+        },
+        "ordering": "away"
+      }
+    ]
+  }
+]

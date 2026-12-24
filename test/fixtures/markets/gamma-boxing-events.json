@@ -1,0 +1,132 @@
+[
+  {
+    "id": "927994",
+    "slug": "boxing-mosque-paloma-2026-08-29",
+    "title": "Brandon Mejia Mosqueda vs. Edwin Palomares",
+    "eventDate": "2026-08-29",
+    "startTime": "2026-08-30T03:00:00Z",
+    "usId": null,
+    "closed": false,
+    "active": true,
+    "teams": [
+      {
+        "id": 3287060,
+        "name": "Brandon Mejia Mosqueda",
+        "league": "boxing",
+        "record": "0-0",
+        "logo": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-icons/boxing-cba26879.png",
+        "abbreviation": "mosque",
+        "createdAt": "2026-08-28T22:30:00.601401Z",
+        "providerId": 134706,
+        "resolvedColor": {
+          "light": "#000000",
+          "dark": "#FFFFFF"
+        },
+        "ordering": "home"
+      },
+      {
+        "id": 3287061,
+        "name": "Edwin Palomares",
+        "league": "boxing",
+        "record": "0-0",
+        "logo": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-icons/boxing-cba26879.png",
+        "abbreviation": "paloma",
+        "createdAt": "2026-08-28T22:30:00.608415Z",
+        "providerId": 134707,
+        "resolvedColor": {
+          "light": "#1652F0",
+          "dark": "#4C82FB"
+        },
+        "ordering": "away"
+      }
+    ]
+  },
+  {
+    "id": "1497651",
+    "slug": "boxing-paul-doumbe-2026-12-24",
+    "title": "Boxing: Jake Paul vs. C\u00e9dric Doumb\u00e9",
+    "eventDate": "2026-12-24",
+    "startTime": "2026-12-24T18:30:00Z",
+    "usId": null,
+    "closed": false,
+    "active": true,
+    "teams": [
+      {
+        "id": 3301835,
+        "name": "Jake Paul",
+        "league": "boxing",
+        "record": "0-0",
+        "logo": "https://polymarket-upload.s3.us-east-2.amazonaws.com/us-logos/boxing/jake-paul-headshot-v2.png",
+        "abbreviation": "paul",
+        "createdAt": "2026-12-03T19:17:32.788956Z",
+        "updatedAt": "2026-12-22T16:12:19.792279Z",
+        "providerId": 143376,
+        "resolvedColor": {
+          "light": "#000000",
+          "dark": "#FFFFFF"
+        },
+        "ordering": "home"
+      },
+      {
+        "id": 3301836,
+        "name": "Cedric Doumbe",
+        "league": "boxing",
+        "record": "0-0",
+        "logo": "https://polymarket-upload.s3.us-east-2.amazonaws.com/us-logos/boxing/cedric-doumbe-headshot-v2.png",
+        "abbreviation": "doumbe",
+        "createdAt": "2026-12-03T19:17:33.136365Z",
+        "updatedAt": "2026-12-22T16:12:44.400226Z",
+        "providerId": 143377,
+        "resolvedColor": {
+          "light": "#1652F0",
+          "dark": "#4C82FB"
+        },
+        "ordering": "away"
+      }
+    ]
+  },
+  {
+    "id": "1578554",
+    "slug": "boxing-camero-mayer-2026-12-24",
+    "title": "Chantelle Cameron vs. Mikaela Mayer",
+    "eventDate": "2026-12-24",
+    "startTime": "2026-12-24T19:00:00Z",
+    "usId": null,
+    "closed": false,
+    "active": true,
+    "teams": [
+      {
+        "id": 3286546,
+        "name": "Chantelle Cameron",
+        "league": "boxing",
+        "record": "0-0",
+        "logo": "https://polymarket-upload.s3.us-east-2.amazonaws.com/country-flags/gbr.png",
+        "abbreviation": "camero",
+        "createdAt": "2026-08-25T20:11:57.188416Z",
+        "updatedAt": "2026-08-26T14:15:58.498119Z",
+        "providerId": 132445,
+        "resolvedColor": {
+          "light": "#000000",
+          "dark": "#FFFFFF"
+        },
+        "ordering": "home"
+      },
+      {
+        "id": 3286547,
+        "name": "Mikaela Mayer",
+        "league": "boxing",
+        "record": "0-0",
+        "logo": "https://polymarket-upload.s3.us-east-2.amazonaws.com/team_logos/boxing/132446-thesportsdb-34228351.png",
+        "abbreviation": "mayer",
+        "createdAt": "2026-08-25T20:11:57.314764Z",
+        "updatedAt": "2026-08-26T14:15:58.805932Z",
+        "providerId": 132446,
+        "resolvedColor": {
+          "light": "#1652F0",
+          "dark": "#4C82FB"
+        },
+        "ordering": "away"
+      }
+    ]
+  }
+]

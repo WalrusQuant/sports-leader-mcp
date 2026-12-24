@@ -1,0 +1,29 @@
+{
+  "markets": [
+    {
+      "ticker": "KXBOXINGDISTANCE-26DEC24CAMEROMAYER-Y",
+      "event_ticker": "KXBOXINGDISTANCE-26DEC24CAMEROMAYER",
+      "title": "Fight goes the distance",
+      "yes_sub_title": "Fight goes the distance",
+      "yes_bid_dollars": "0.9500",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "0.0500",
+      "last_price_dollars": "0.9900",
+      "status": "active"
+    },
+    {
+      "ticker": "KXBOXINGDISTANCE-26DEC24PAULDOUMBE-Y",
+      "event_ticker": "KXBOXINGDISTANCE-26DEC24PAULDOUMBE",
+      "title": "Fight goes the distance",
+      "yes_sub_title": "Fight goes the distance",
+      "yes_bid_dollars": "0.5600",
+      "yes_ask_dollars": "0.5700",
+      "no_bid_dollars": "0.4300",
+      "no_ask_dollars": "0.4400",
+      "last_price_dollars": "0.5600",
+      "status": "active"
+    }
+  ],
+  "cursor": ""
+}

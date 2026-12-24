@@ -515,21 +515,41 @@ export function transformGameOdds(data: unknown, ctx?: Ctx): unknown {
   const items = arr<AnyObj>(root.items);
   const markets = items.map((item) => normalizeMarket(item, oddsOptions(ctx)));
   const event = eventContext(ctx?.context);
-  const teamIdFromOdds = (side: "homeTeamOdds" | "awayTeamOdds") => {
+  const teamIdFromOdds = (side: "home" | "away") => {
     for (const item of items) {
-      const id = idFromRef(d(item[side]).team, "teams");
+      const team = side === "home" ? d(item.homeTeamOdds) : d(item.awayTeamOdds);
+      const athlete = side === "home" ? d(item.homeAthleteOdds) : d(item.awayAthleteOdds);
+      const id = idFromRef(team.team, "teams") ?? idFromRef(athlete.athlete, "athletes");
       if (id) return id;
     }
     return null;
   };
   const homeTeam = {
-    id: event.home?.id ?? teamIdFromOdds("homeTeamOdds"),
+    id: event.home?.id ?? teamIdFromOdds("home"),
     abbrev: event.home?.abbrev ?? null,
   };
   const awayTeam = {
-    id: event.away?.id ?? teamIdFromOdds("awayTeamOdds"),
+    id: event.away?.id ?? teamIdFromOdds("away"),
     abbrev: event.away?.abbrev ?? null,
   };
+  if (Array.isArray(root.fights)) {
+    return {
+      eventId: ctx?.args?.eventId !== undefined ? String(ctx.args.eventId) : event.id,
+      startUtc: event.startUtc,
+      name: root.name ? String(root.name) : undefined,
+      homeTeam: { id: null, abbrev: null },
+      awayTeam: { id: null, abbrev: null },
+      consensus: consensus([]),
+      spreadConvention: SPREAD_CONVENTION,
+      noVigMethod: NO_VIG_METHOD,
+      count: root.fights.length,
+      odds: [],
+      fights: root.fights.map((fight: AnyObj) => transformGameOdds(fight.odds ?? { items: [] }, {
+        args: { eventId: fight.competitionId },
+        context: fight.context,
+      })),
+    };
+  }
   return {
     eventId: ctx?.args?.eventId !== undefined ? String(ctx.args.eventId) : event.id,
     startUtc: event.startUtc,
@@ -540,8 +560,8 @@ export function transformGameOdds(data: unknown, ctx?: Ctx): unknown {
     noVigMethod: NO_VIG_METHOD,
     count: root.count,
     odds: items.map((item, i) => {
-      const home = d(item.homeTeamOdds);
-      const away = d(item.awayTeamOdds);
+      const home = Object.keys(d(item.homeTeamOdds)).length ? d(item.homeTeamOdds) : d(item.homeAthleteOdds);
+      const away = Object.keys(d(item.awayTeamOdds)).length ? d(item.awayTeamOdds) : d(item.awayAthleteOdds);
       const { provider: _provider, ...market } = markets[i];
       return prune({
         provider: String(d(item.provider).name ?? d(item.provider).id ?? ""),
@@ -594,11 +614,17 @@ export function eventContext(raw: unknown): EventCtx {
     const v = (homeAway === "home" ? parts[1] : parts[0]).trim();
     return /^[A-Za-z0-9&.\-]{1,8}$/.test(v) ? v : null;
   };
+  const ordered = [...competitors].sort((a, b) => Number(a.order ?? 0) - Number(b.order ?? 0));
   const side = (homeAway: "home" | "away") => {
-    const c = competitors.find((x) => x.homeAway === homeAway);
+    const c =
+      competitors.find((x) => x.homeAway === homeAway) ??
+      (homeAway === "home" ? ordered[0] : ordered[1]);
     if (!c) return undefined;
-    const id = String(c.id ?? idFromRef(c.team, "teams") ?? "");
-    return id ? { id, abbrev: abbrevFor(homeAway) } : undefined;
+    const id = String(c.id ?? idFromRef(c.team, "teams") ?? idFromRef(c.athlete, "athletes") ?? "");
+    const athlete = d(c.athlete);
+    const athleteName = String(athlete.shortName ?? athlete.displayName ?? athlete.fullName ?? "");
+    const abbrev = abbrevFor(homeAway) ?? (athleteName ? athleteName.split(/\s+/).pop() ?? null : null);
+    return id ? { id, abbrev } : undefined;
   };
   return {
     id: ev.id !== undefined ? String(ev.id) : null,

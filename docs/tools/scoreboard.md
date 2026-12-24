@@ -65,7 +65,7 @@ Parameters: `sport`, `league`, `eventId`, optional `limit` (default `400`), and 
 
 Returns event identity plus one record per provider. Each record keeps the original fields (provider, details, spread, overUnder, prices, home/away, open/current) and adds normalized numbers for comparison with prediction-market prices.
 
-Parameters: `sport`, `league`, `eventId`, optional `providerId`, and `raw`. Compact mode makes one extra small, cached core-API event call to get the start time and team abbreviations.
+Parameters: `sport`, `league`, `eventId`, optional `providerId`, and `raw`. Compact mode makes one extra small, cached core-API event call to get the start time and team abbreviations. A UFC card id is not itself a competition, so the tool loads each fight competition and reads DraftKings `homeAthleteOdds` and `awayAthleteOdds`. A fight competition id is resolved back to its card.
 
 Compact shape (abridged):
 

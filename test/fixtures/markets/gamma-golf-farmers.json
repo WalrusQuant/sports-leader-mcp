@@ -1,0 +1,50 @@
+{
+  "slug": "2026-farmers-insurance-open-winner",
+  "title": "PGA Tour: Farmers Insurance Open Winner",
+  "eventDate": "2026-01-29",
+  "startTime": "2026-01-29T05:00:00Z",
+  "usId": null,
+  "teams": null,
+  "markets": [
+    {
+      "slug": "2026-farmers-insurance-open-winner-ludvig-aberg-win",
+      "question": "Will Ludvig Aberg win the 2026 Farmers Insurance Open?",
+      "sportsMarketType": null,
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0.12\",\"0.88\"]",
+      "clobTokenIds": "[\"71302787125488476800729696207824288354110259813518900152680901783289030603289\", \"18029756435885011747247170925331554922357788487307752497390904926117550998594\"]",
+      "groupItemTitle": "Ludvig Aberg"
+    },
+    {
+      "slug": "2026-farmers-insurance-open-winner-zach-bauchou-win",
+      "question": "Will Zach Bauchou win the 2026 Farmers Insurance Open?",
+      "sportsMarketType": null,
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0.12\",\"0.88\"]",
+      "clobTokenIds": "[\"95745694435350545613933072206241014602294434827311363267244823164019749849286\", \"85104657517672666689318623666921059847562299890354584813869078790063222636003\"]",
+      "groupItemTitle": "Zach Bauchou"
+    },
+    {
+      "slug": "2026-farmers-insurance-open-winner-christiaan-bezuidenhout-win",
+      "question": "Will Christiaan Bezuidenhout win the 2026 Farmers Insurance Open?",
+      "sportsMarketType": null,
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0.12\",\"0.88\"]",
+      "clobTokenIds": "[\"98109220990028265463351763670600304590288713629544937343207029419093039280458\", \"75974661607139124459107866770301763552991455500086808909991110902346297650424\"]",
+      "groupItemTitle": "Christiaan Bezuidenhout"
+    },
+    {
+      "slug": "2026-farmers-insurance-open-winner-akshay-bhatia-win",
+      "question": "Will Akshay Bhatia win the 2026 Farmers Insurance Open?",
+      "sportsMarketType": null,
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0.12\",\"0.88\"]",
+      "clobTokenIds": "[\"71973320815196030106097348583863922016672759447808434014663991273920337227590\", \"62513144893396213607591035975435908087932160526578718023100790636991966836038\"]",
+      "groupItemTitle": "Akshay Bhatia"
+    }
+  ]
+}

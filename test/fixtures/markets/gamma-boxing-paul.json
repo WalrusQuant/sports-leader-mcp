@@ -1,0 +1,153 @@
+{
+  "slug": "boxing-paul-doumbe-2026-12-24",
+  "title": "Boxing: Jake Paul vs. C\u00e9dric Doumb\u00e9",
+  "eventDate": "2026-12-24",
+  "startTime": "2026-12-24T18:30:00Z",
+  "usId": null,
+  "teams": [
+    {
+      "id": 3301835,
+      "name": "Jake Paul",
+      "league": "boxing",
+      "record": "0-0",
+      "logo": "https://polymarket-upload.s3.us-east-2.amazonaws.com/us-logos/boxing/jake-paul-headshot-v2.png",
+      "abbreviation": "paul",
+      "createdAt": "2026-12-03T19:17:32.788956Z",
+      "updatedAt": "2026-12-22T16:12:19.792279Z",
+      "providerId": 143376,
+      "resolvedColor": {
+        "light": "#000000",
+        "dark": "#FFFFFF"
+      },
+      "ordering": "home"
+    },
+    {
+      "id": 3301836,
+      "name": "Cedric Doumbe",
+      "league": "boxing",
+      "record": "0-0",
+      "logo": "https://polymarket-upload.s3.us-east-2.amazonaws.com/us-logos/boxing/cedric-doumbe-headshot-v2.png",
+      "abbreviation": "doumbe",
+      "createdAt": "2026-12-03T19:17:33.136365Z",
+      "updatedAt": "2026-12-22T16:12:44.400226Z",
+      "providerId": 143377,
+      "resolvedColor": {
+        "light": "#1652F0",
+        "dark": "#4C82FB"
+      },
+      "ordering": "away"
+    }
+  ],
+  "markets": [
+    {
+      "slug": "boxing-jake-paul-vs-cedric-doumbe",
+      "question": "Boxing: Jake Paul vs. C\u00e9dric Doumb\u00e9",
+      "sportsMarketType": "moneyline",
+      "closed": false,
+      "outcomes": "[\"Paul\", \"Doumb\u00e9\"]",
+      "outcomePrices": "[\"0.745\", \"0.255\"]",
+      "clobTokenIds": "[\"778850642613670749811392627140203573099833331751499501491304721096778973184\", \"778850642613670749811392627140203573099833331751499501491304721096778973185\"]",
+      "line": null
+    },
+    {
+      "slug": "boxing-paul-doumbe-2026-12-24-fighter-143376-win-by-ko-tko-dq",
+      "question": "Will Paul win by KO/TKO/DQ?",
+      "sportsMarketType": "ufc_method_of_victory",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0.29\", \"0.71\"]",
+      "clobTokenIds": "[\"760822905354895828122743333233719057887431414682467466280886923225255116800\", \"760822905354895828122743333233719057887431414682467466280886923225255116801\"]",
+      "line": null
+    },
+    {
+      "slug": "boxing-paul-doumbe-2026-12-24-fighter-143377-win-by-ko-tko-dq",
+      "question": "Will Doumbe win by KO/TKO/DQ?",
+      "sportsMarketType": "ufc_method_of_victory",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0.145\", \"0.855\"]",
+      "clobTokenIds": "[\"618094207583982960200606549385884899030678578335934555156115639068971237376\", \"618094207583982960200606549385884899030678578335934555156115639068971237377\"]",
+      "line": null
+    },
+    {
+      "slug": "boxing-paul-doumbe-2026-12-24-fighter-143376-win-by-decision",
+      "question": "Will Jake Paul win by decision?",
+      "sportsMarketType": "ufc_method_of_victory",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0.455\", \"0.545\"]",
+      "clobTokenIds": "[\"812834147384929083257028859436609774230760651872616909692496402860935741440\", \"812834147384929083257028859436609774230760651872616909692496402860935741441\"]",
+      "line": null
+    },
+    {
+      "slug": "boxing-paul-doumbe-2026-12-24-fighter-143377-win-by-decision",
+      "question": "Will Cedric Doumbe win by decision?",
+      "sportsMarketType": "ufc_method_of_victory",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0.09\", \"0.91\"]",
+      "clobTokenIds": "[\"787219535832304626619745834191179464329327284163592147927654954152954429440\", \"787219535832304626619745834191179464329327284163592147927654954152954429441\"]",
+      "line": null
+    },
+    {
+      "slug": "boxing-paul-doumbe-2026-12-24-draw-or-no-contest",
+      "question": "Will Paul vs. Doumbe end in a draw or No Contest?",
+      "sportsMarketType": "ufc_method_of_victory",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0.0305\", \"0.9695\"]",
+      "clobTokenIds": "[\"793535932201672156000172284869270945585453420514120280908981100403813777408\", \"793535932201672156000172284869270945585453420514120280908981100403813777409\"]",
+      "line": null
+    },
+    {
+      "slug": "boxing-paul-doumbe-2026-12-24-go-the-distance",
+      "question": "Will Paul vs. Doumbe go the distance?",
+      "sportsMarketType": "ufc_go_the_distance",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0.565\", \"0.435\"]",
+      "clobTokenIds": "[\"620952748369937682979851148758822944859200233091834422868877544617945333760\", \"620952748369937682979851148758822944859200233091834422868877544617945333761\"]",
+      "line": null
+    },
+    {
+      "slug": "boxing-paul-doumbe-2026-12-24-totals-4pt5",
+      "question": "O/U 4.5 Rounds",
+      "sportsMarketType": "totals",
+      "closed": false,
+      "outcomes": "[\"Over\", \"Under\"]",
+      "outcomePrices": "[\"0.82\", \"0.18\"]",
+      "clobTokenIds": "[\"877699999847503635801748443735173643881096228900647118597694941047952506880\", \"877699999847503635801748443735173643881096228900647118597694941047952506881\"]",
+      "line": 4.5
+    },
+    {
+      "slug": "boxing-paul-doumbe-2026-12-24-totals-5pt5",
+      "question": "O/U 5.5 Rounds",
+      "sportsMarketType": "totals",
+      "closed": false,
+      "outcomes": "[\"Over\", \"Under\"]",
+      "outcomePrices": "[\"0.915\", \"0.085\"]",
+      "clobTokenIds": "[\"627976218769046258499453114981894535225547679023993549405990343307222319104\", \"627976218769046258499453114981894535225547679023993549405990343307222319105\"]",
+      "line": 5.5
+    },
+    {
+      "slug": "boxing-paul-doumbe-2026-12-24-totals-6pt5",
+      "question": "O/U 6.5 Rounds",
+      "sportsMarketType": "totals",
+      "closed": false,
+      "outcomes": "[\"Over\", \"Under\"]",
+      "outcomePrices": "[\"0.695\", \"0.305\"]",
+      "clobTokenIds": "[\"570751886853623285127587040783233398900030518929371673752765466003539755008\", \"570751886853623285127587040783233398900030518929371673752765466003539755009\"]",
+      "line": 6.5
+    },
+    {
+      "slug": "boxing-paul-doumbe-2026-12-24-totals-7pt5",
+      "question": "O/U 7.5 Rounds",
+      "sportsMarketType": "totals",
+      "closed": false,
+      "outcomes": "[\"Over\", \"Under\"]",
+      "outcomePrices": "[\"0.565\", \"0.435\"]",
+      "clobTokenIds": "[\"830233844630234068824639606541242086044094624282863230979249862503601012736\", \"830233844630234068824639606541242086044094624282863230979249862503601012737\"]",
+      "line": 7.5
+    }
+  ]
+}

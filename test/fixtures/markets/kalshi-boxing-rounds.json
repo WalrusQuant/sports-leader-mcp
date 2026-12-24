@@ -1,0 +1,53 @@
+{
+  "markets": [
+    {
+      "ticker": "KXBOXINGROUNDS-26DEC24PAULDOUMBE-8",
+      "event_ticker": "KXBOXINGROUNDS-26DEC24PAULDOUMBE",
+      "title": "Fight ends before round 8",
+      "yes_sub_title": "Fight ends before round 8",
+      "yes_bid_dollars": "0.4200",
+      "yes_ask_dollars": "0.4300",
+      "no_bid_dollars": "0.5700",
+      "no_ask_dollars": "0.5800",
+      "last_price_dollars": "0.4300",
+      "status": "active"
+    },
+    {
+      "ticker": "KXBOXINGROUNDS-26DEC24PAULDOUMBE-6",
+      "event_ticker": "KXBOXINGROUNDS-26DEC24PAULDOUMBE",
+      "title": "Fight ends before round 6",
+      "yes_sub_title": "Fight ends before round 6",
+      "yes_bid_dollars": "0.2300",
+      "yes_ask_dollars": "0.2800",
+      "no_bid_dollars": "0.7200",
+      "no_ask_dollars": "0.7700",
+      "last_price_dollars": "0.2900",
+      "status": "active"
+    },
+    {
+      "ticker": "KXBOXINGROUNDS-26DEC24PAULDOUMBE-4",
+      "event_ticker": "KXBOXINGROUNDS-26DEC24PAULDOUMBE",
+      "title": "Fight ends before round 4",
+      "yes_sub_title": "Fight ends before round 4",
+      "yes_bid_dollars": "0.1500",
+      "yes_ask_dollars": "0.1600",
+      "no_bid_dollars": "0.8400",
+      "no_ask_dollars": "0.8500",
+      "last_price_dollars": "0.1600",
+      "status": "active"
+    },
+    {
+      "ticker": "KXBOXINGROUNDS-26DEC24PAULDOUMBE-2",
+      "event_ticker": "KXBOXINGROUNDS-26DEC24PAULDOUMBE",
+      "title": "Fight ends before round 2",
+      "yes_sub_title": "Fight ends before round 2",
+      "yes_bid_dollars": "0.0500",
+      "yes_ask_dollars": "0.0600",
+      "no_bid_dollars": "0.9400",
+      "no_ask_dollars": "0.9500",
+      "last_price_dollars": "0.0600",
+      "status": "active"
+    }
+  ],
+  "cursor": ""
+}

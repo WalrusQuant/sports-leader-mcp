@@ -1,0 +1,315 @@
+{
+  "slug": "ufc-cha1-die4-2026-12-12",
+  "title": "UFC 335: Charles Oliveira vs. Diego Lopes (Lightweight, Main Card)",
+  "eventDate": "2026-12-12",
+  "startTime": "2026-12-12T22:00:00Z",
+  "usId": null,
+  "teams": [
+    {
+      "id": 183222,
+      "name": "Charles Oliveira",
+      "league": "ufc",
+      "record": "37-12-0",
+      "logo": "https://polymarket-upload.s3.us-east-2.amazonaws.com/team_logos/mma/charles_oliveira.png",
+      "abbreviation": "cha1",
+      "createdAt": "2025-11-03T18:43:26.102035Z",
+      "updatedAt": "2026-05-14T03:40:51.46618Z",
+      "providerId": 140000045,
+      "color": "#128143",
+      "resolvedColor": {
+        "light": "#128143",
+        "dark": "#128143"
+      },
+      "ordering": "home"
+    },
+    {
+      "id": 187748,
+      "name": "Diego Lopes",
+      "league": "ufc",
+      "record": "29-8-0",
+      "logo": "https://polymarket-upload.s3.us-east-2.amazonaws.com/team_logos/mma/diego_lopes.png",
+      "abbreviation": "die4",
+      "createdAt": "2025-11-03T18:43:31.388138Z",
+      "updatedAt": "2026-06-02T05:19:28.156428Z",
+      "providerId": 140001199,
+      "color": "#D20A0A",
+      "resolvedColor": {
+        "light": "#D20A0A",
+        "dark": "#D20A0A"
+      },
+      "ordering": "away"
+    }
+  ],
+  "markets": [
+    {
+      "slug": "ufc-cha1-die4-2026-12-12",
+      "question": "UFC 335: Charles Oliveira vs. Diego Lopes (Lightweight, Main Card)",
+      "sportsMarketType": "moneyline",
+      "closed": false,
+      "outcomes": "[\"Charles Oliveira\", \"Diego Lopes\"]",
+      "outcomePrices": "[\"0\", \"1\"]",
+      "clobTokenIds": "[\"79981790750328289328493659284378836898481090084532637674445888332497633767198\", \"31047493493703478724705460425564729143735170684501711286001935755240770624807\"]",
+      "line": null
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-go-the-distance",
+      "question": "Fight to Go the Distance?",
+      "sportsMarketType": "ufc_go_the_distance",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0\", \"1\"]",
+      "clobTokenIds": "[\"13573299262933775776377056500033948853564123348296470476728807894761077992387\", \"51361726658620979888314347629791157273451307971336684922483532647669270241181\"]",
+      "line": null
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-win-by-ko-tko",
+      "question": "Will the fight be won by KO or TKO?",
+      "sportsMarketType": "ufc_method_of_victory",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"1\", \"0\"]",
+      "clobTokenIds": "[\"108740588695369868499361839979770352326315107513960575192840840813859014920874\", \"85455902959013360520403718596731190009199082190985283125611470641549989928021\"]",
+      "line": null
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-oliveira-win-by-ko-tko",
+      "question": "Will Charles Oliveira win by KO or TKO?",
+      "sportsMarketType": "ufc_method_of_victory",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0\", \"1\"]",
+      "clobTokenIds": "[\"56845092619427422537548650552877483696128855560073587779704167409448331008112\", \"87439822377056630214959052020765733893279162973672369168038247869265546053056\"]",
+      "line": null
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-lopes-win-by-ko-tko",
+      "question": "Will Diego Lopes win by KO or TKO?",
+      "sportsMarketType": "ufc_method_of_victory",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"1\", \"0\"]",
+      "clobTokenIds": "[\"88210441804241422920952347018771315474894692381160112117137009051040681581409\", \"27116208372283174776347167314064380036647077051042661753588520653277451920818\"]",
+      "line": null
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-win-by-submission",
+      "question": "Will the fight be won by submission?",
+      "sportsMarketType": "ufc_method_of_victory",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0\", \"1\"]",
+      "clobTokenIds": "[\"105310461681572757281618224436058556698009817451661441408447055489506826205171\", \"87696764636298617802493872207893979916759852528240210109282319752663032029140\"]",
+      "line": null
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-totals-0pt5",
+      "question": "O/U 0.5 Rounds",
+      "sportsMarketType": "totals",
+      "closed": false,
+      "outcomes": "[\"Over\", \"Under\"]",
+      "outcomePrices": "[\"0\", \"1\"]",
+      "clobTokenIds": "[\"65670627576770919775499802249559986786201466762906647519197063507369389165945\", \"92670988330389716589770756697895428268054633459170035654491184043188834614984\"]",
+      "line": 0.5
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-totals-1pt5",
+      "question": "O/U 1.5 Rounds",
+      "sportsMarketType": "totals",
+      "closed": false,
+      "outcomes": "[\"Over\", \"Under\"]",
+      "outcomePrices": "[\"0\", \"1\"]",
+      "clobTokenIds": "[\"83663922207362881665930075743177361048734127802391515625965348184763811227524\", \"57919152022168208211345506575880104952147134273935724003605195680575051541711\"]",
+      "line": 1.5
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-totals-2pt5",
+      "question": "O/U 2.5 Rounds",
+      "sportsMarketType": "totals",
+      "closed": false,
+      "outcomes": "[\"Over\", \"Under\"]",
+      "outcomePrices": "[\"0\", \"1\"]",
+      "clobTokenIds": "[\"16648555167285229264074801185555021970584537777345657074965834761103967519902\", \"3590059155925951688672705069389714648819415587006821782452310302208970518809\"]",
+      "line": 2.5
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-totals-3pt5",
+      "question": "O/U 3.5 Rounds",
+      "sportsMarketType": "totals",
+      "closed": false,
+      "outcomes": "[\"Over\", \"Under\"]",
+      "outcomePrices": "[\"0\", \"1\"]",
+      "clobTokenIds": "[\"50338898415996470160877336775396071414611274922187206008880301412239100501469\", \"70562684434076487679150183134648990370525291555735343940610419169796883172272\"]",
+      "line": 3.5
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-totals-4pt5",
+      "question": "O/U 4.5 Rounds",
+      "sportsMarketType": "totals",
+      "closed": false,
+      "outcomes": "[\"Over\", \"Under\"]",
+      "outcomePrices": "[\"0\", \"1\"]",
+      "clobTokenIds": "[\"13731255920920316701923694824092407387420094611945626738060938607098155279265\", \"31216505020742236454640610955509225111100798870521436151650250113736600451674\"]",
+      "line": 4.5
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-win-by-decision",
+      "question": "Will the fight be won by decision?",
+      "sportsMarketType": "ufc_method_of_finish",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0\", \"1\"]",
+      "clobTokenIds": "[\"35571181960287904008451889390834178482183656821669587620333106143861471239908\", \"103498146954785035972209978213638495862571220800580435378005481903925817584765\"]",
+      "line": null
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-ends-before-round-2",
+      "question": "Will the fight end before Round 2?",
+      "sportsMarketType": "ufc_round_of_finish",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"1\", \"0\"]",
+      "clobTokenIds": "[\"23991590409783147938788716369505378566796601454255739553213480345156680201306\", \"94993538669945709102802603953781895504927060321576048344893217369452382705807\"]",
+      "line": null
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-ends-before-round-3",
+      "question": "Will the fight end before Round 3?",
+      "sportsMarketType": "ufc_round_of_finish",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"1\", \"0\"]",
+      "clobTokenIds": "[\"104027656357011731008546936285926919100611698138116564004867599741476391797085\", \"9344926345194584608931204455802748271164790099346043133139712932445936801050\"]",
+      "line": null
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-ends-before-round-4",
+      "question": "Will the fight end before Round 4?",
+      "sportsMarketType": "ufc_round_of_finish",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"1\", \"0\"]",
+      "clobTokenIds": "[\"31855099544641524432132512477018500946267898522913700445349700396423446761202\", \"77418550669078063452487452404213272075255505972214432235177819696795553677746\"]",
+      "line": null
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-ends-before-round-5",
+      "question": "Will the fight end before Round 5?",
+      "sportsMarketType": "ufc_round_of_finish",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"1\", \"0\"]",
+      "clobTokenIds": "[\"88287250948830870170370136081252506522039830389548757122086462677100066132206\", \"53466475535278854594931147197517051274821087023500272294294927643706938330507\"]",
+      "line": null
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-oliveira-win-in-round-1",
+      "question": "Will Charles Oliveira win in Round 1?",
+      "sportsMarketType": "ufc_round_of_victory",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0\", \"1\"]",
+      "clobTokenIds": "[\"9931625262910722496263802557319939167579923338208446884136990879581266267361\", \"14615542104331328731963078681968774607315559454879375519901153484502243438897\"]",
+      "line": null
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-oliveira-win-in-round-2",
+      "question": "Will Charles Oliveira win in Round 2?",
+      "sportsMarketType": "ufc_round_of_victory",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0\", \"1\"]",
+      "clobTokenIds": "[\"53868270727009953714404821627333715698062160104353764080355486264163965809642\", \"67761487175344208640801284536413596680394019024052497507386915249712403492657\"]",
+      "line": null
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-oliveira-win-in-round-3",
+      "question": "Will Charles Oliveira win in Round 3?",
+      "sportsMarketType": "ufc_round_of_victory",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0\", \"1\"]",
+      "clobTokenIds": "[\"98902819941568918709754668826917872396337840229763576791992101046763695222465\", \"77425070483165930572900178103444355409903829775411905984316802426687320116938\"]",
+      "line": null
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-oliveira-win-in-round-4",
+      "question": "Will Charles Oliveira win in Round 4?",
+      "sportsMarketType": "ufc_round_of_victory",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0\", \"1\"]",
+      "clobTokenIds": "[\"30950202316466030479532268099458112338223509062952056460289867109067157427958\", \"109484714358370366751207167533132953325156388031503155775693059500689824979408\"]",
+      "line": null
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-oliveira-win-in-round-5",
+      "question": "Will Charles Oliveira win in Round 5?",
+      "sportsMarketType": "ufc_round_of_victory",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0\", \"1\"]",
+      "clobTokenIds": "[\"100453207873372629895056523522442847065611648743721713185336822526523523941471\", \"87072164550622456301954101752798631997816910306338997363942583296664269399517\"]",
+      "line": null
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-lopes-win-in-round-1",
+      "question": "Will Diego Lopes win in Round 1?",
+      "sportsMarketType": "ufc_round_of_victory",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"1\", \"0\"]",
+      "clobTokenIds": "[\"56632076497925825448169182619290756337974740694760281748714908131061980765968\", \"32607248756289398173773214884092176694360611164561344154215644357955678103663\"]",
+      "line": null
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-lopes-win-in-round-2",
+      "question": "Will Diego Lopes win in Round 2?",
+      "sportsMarketType": "ufc_round_of_victory",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0\", \"1\"]",
+      "clobTokenIds": "[\"106661839856379431301911061327252726185978417528519764149784046194147479406973\", \"33054298124334537090567012950384907420153671449037698260977394066906169111068\"]",
+      "line": null
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-lopes-win-in-round-3",
+      "question": "Will Diego Lopes win in Round 3?",
+      "sportsMarketType": "ufc_round_of_victory",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0\", \"1\"]",
+      "clobTokenIds": "[\"31348382660600756868563210376274541423119453303762258234208048769438026316297\", \"26150613053130193868438168230898970568920867874183148055798768294138975456429\"]",
+      "line": null
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-lopes-win-in-round-4",
+      "question": "Will Diego Lopes win in Round 4?",
+      "sportsMarketType": "ufc_round_of_victory",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0\", \"1\"]",
+      "clobTokenIds": "[\"109785459142450043166858589586323965997960596611071999849512812563231275290860\", \"15009351514391814798751915413901887060841387102959604075588112114625510616899\"]",
+      "line": null
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-lopes-win-in-round-5",
+      "question": "Will Diego Lopes win in Round 5?",
+      "sportsMarketType": "ufc_round_of_victory",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0\", \"1\"]",
+      "clobTokenIds": "[\"9158163554044808630927831664624335270333050224061653771734117136328408563544\", \"21927046214887726980005015266503530936996537091886366851853350786831951399737\"]",
+      "line": null
+    },
+    {
+      "slug": "ufc-cha1-die4-2026-12-12-decision-or-draw",
+      "question": "Will the fight end in a decision or draw?",
+      "sportsMarketType": "ufc_round_of_victory",
+      "closed": false,
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\"0\", \"1\"]",
+      "clobTokenIds": "[\"109369717318251035147212450751374260050583778979264459460581141565458641992362\", \"26616686019289387196713415616557430383198252775753482897259055858124731535749\"]",
+      "line": null
+    }
+  ]
+}

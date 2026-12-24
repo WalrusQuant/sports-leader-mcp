@@ -1,0 +1,77 @@
+{
+  "markets": [
+    {
+      "ticker": "KXBOXING-26DEC24CAMEROMAYER-MAYER",
+      "event_ticker": "KXBOXING-26DEC24CAMEROMAYER",
+      "title": "Mikaela Mayer wins",
+      "yes_sub_title": "Mikaela Mayer",
+      "yes_bid_dollars": "0.0700",
+      "yes_ask_dollars": "0.0800",
+      "no_bid_dollars": "0.9200",
+      "no_ask_dollars": "0.9300",
+      "last_price_dollars": "0.0800",
+      "status": "active"
+    },
+    {
+      "ticker": "KXBOXING-26DEC24CAMEROMAYER-CAMERO",
+      "event_ticker": "KXBOXING-26DEC24CAMEROMAYER",
+      "title": "Chantelle Cameron wins",
+      "yes_sub_title": "Chantelle Cameron",
+      "yes_bid_dollars": "0.9200",
+      "yes_ask_dollars": "0.9300",
+      "no_bid_dollars": "0.0700",
+      "no_ask_dollars": "0.0800",
+      "last_price_dollars": "0.9300",
+      "status": "active"
+    },
+    {
+      "ticker": "KXBOXING-26DEC20KAMOKOQUARTE-QUARTE",
+      "event_ticker": "KXBOXING-26DEC20KAMOKOQUARTE",
+      "title": "Abdul Aziz Quartey wins",
+      "yes_sub_title": "Abdul Aziz Quartey",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "0.0100",
+      "no_bid_dollars": "0.9900",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.0100",
+      "status": "active"
+    },
+    {
+      "ticker": "KXBOXING-26DEC20KAMOKOQUARTE-KAMOKO",
+      "event_ticker": "KXBOXING-26DEC20KAMOKOQUARTE",
+      "title": "Abu Kamoko wins",
+      "yes_sub_title": "Abu Kamoko",
+      "yes_bid_dollars": "0.9900",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "0.0100",
+      "last_price_dollars": "0.9900",
+      "status": "active"
+    },
+    {
+      "ticker": "KXBOXING-26DEC24PAULDOUMBE-PAUL",
+      "event_ticker": "KXBOXING-26DEC24PAULDOUMBE",
+      "title": "Jake Paul wins",
+      "yes_sub_title": "Jake Paul",
+      "yes_bid_dollars": "0.7500",
+      "yes_ask_dollars": "0.7600",
+      "no_bid_dollars": "0.2400",
+      "no_ask_dollars": "0.2500",
+      "last_price_dollars": "0.7600",
+      "status": "active"
+    },
+    {
+      "ticker": "KXBOXING-26DEC24PAULDOUMBE-DOUMBE",
+      "event_ticker": "KXBOXING-26DEC24PAULDOUMBE",
+      "title": "Cedric Doumbe wins",
+      "yes_sub_title": "Cedric Doumbe",
+      "yes_bid_dollars": "0.2400",
+      "yes_ask_dollars": "0.2500",
+      "no_bid_dollars": "0.7500",
+      "no_ask_dollars": "0.7600",
+      "last_price_dollars": "0.2500",
+      "status": "active"
+    }
+  ],
+  "cursor": ""
+}

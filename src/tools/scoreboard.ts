@@ -60,6 +60,30 @@ const DIVISION_I_SCOREBOARD_LIMIT = 400;
 /** ESPN returns 400 for dates=YYYYMMDD-YYYYMMDD on every league scoreboard. */
 const SCOREBOARD_RANGE_CONCURRENCY = 4;
 
+function asEvent(value: unknown): { name?: unknown; competitions?: unknown[] } {
+  return value !== null && typeof value === "object" ? (value as { name?: unknown; competitions?: unknown[] }) : {};
+}
+
+/** UFC fight odds live under the card event id, not the fight competition id. */
+async function findCardForCompetition(
+  sport: string,
+  league: string,
+  competitionId: string,
+): Promise<{ cardId: string; event: { name?: unknown; competitions?: unknown[] } } | null> {
+  const board = asEvent(await fetchScoreboard(sport, league, {}));
+  const events = Array.isArray((board as { events?: unknown[] }).events) ? (board as { events: unknown[] }).events : [];
+  for (const raw of events) {
+    const card = asEvent(raw);
+    const competitions = Array.isArray(card.competitions) ? card.competitions : [];
+    const hit = competitions.find((competition) => String((competition as { id?: unknown }).id ?? "") === competitionId);
+    if (!hit) continue;
+    const cardId = String((raw as { id?: unknown }).id ?? "");
+    if (!cardId) continue;
+    return { cardId, event: { ...card, competitions: [hit] } };
+  }
+  return null;
+}
+
 let nowOverride: (() => Date) | null = null;
 
 /** Pin "today" in tests. Production always uses the real clock. */
@@ -432,7 +456,7 @@ export const getGameOdds = defineTool({
   name: "get_game_odds",
   title: "Get game betting odds",
   description:
-    "Get compact betting markets by provider for one game, ready to compare with prediction-market prices: eventId, startUtc, home/away team IDs and abbreviations, numeric American moneylines, implied and no-vig probabilities (draw included for soccer), overround, signed homeSpread (negative = home favored), total, open/current lines, and a cross-provider consensus. Optionally filter by providerId from sports://reference/betting-providers.",
+    "Get compact betting markets by provider for one game, ready to compare with prediction-market prices: eventId, startUtc, home/away team IDs and abbreviations, numeric American moneylines, implied and no-vig probabilities (draw included for soccer), overround, signed homeSpread (negative = home favored), total, open/current lines, and a cross-provider consensus. UFC cards list one competition per fight; a card eventId returns each fight, and fight odds use homeAthleteOdds and awayAthleteOdds. Optionally filter by providerId from sports://reference/betting-providers.",
   inputShape: {
     sport: sportSchema,
     league: leagueSchema,
@@ -440,16 +464,58 @@ export const getGameOdds = defineTool({
     providerId: providerIdSchema,
   },
   handler: async ({ sport, league, eventId, providerId }) => {
-    return fetchJson(
-      `${BASE.core}/${sport}/leagues/${league}/events/${eventId}/competitions/${eventId}/odds`,
-      { params: { "provider.priority": providerId } },
-    );
+    const oddsUrl = (cardId: string, competitionId: string) =>
+      `${BASE.core}/${sport}/leagues/${league}/events/${cardId}/competitions/${competitionId}/odds`;
+    try {
+      return await fetchJson(oddsUrl(eventId, eventId), { params: { "provider.priority": providerId } });
+    } catch (err) {
+      if (!(err instanceof UpstreamError && err.status === 404)) throw err;
+      let cardId = eventId;
+      let event: { name?: unknown; competitions?: unknown[] };
+      try {
+        event = asEvent(await fetchJson(`${BASE.core}/${sport}/leagues/${league}/events/${eventId}`));
+      } catch (eventErr) {
+        if (!(eventErr instanceof UpstreamError && eventErr.status === 404)) throw eventErr;
+        const found = await findCardForCompetition(sport, league, eventId);
+        if (!found) throw err;
+        cardId = found.cardId;
+        event = found.event;
+        return fetchJson(oddsUrl(cardId, eventId), { params: { "provider.priority": providerId } });
+      }
+      const competitions = Array.isArray(event.competitions) ? event.competitions : [];
+      if (competitions.length <= 1) throw err;
+      const fights = [];
+      for (const competition of competitions) {
+        const competitionId = String((competition as { id?: unknown }).id ?? "");
+        if (!competitionId) continue;
+        let odds: unknown = { count: 0, items: [] };
+        try {
+          odds = await fetchJson(oddsUrl(cardId, competitionId), { params: { "provider.priority": providerId } });
+        } catch (fightErr) {
+          if (!(fightErr instanceof UpstreamError && (fightErr.status === 404 || fightErr.status === 400))) throw fightErr;
+        }
+        fights.push({
+          competitionId,
+          odds,
+          context: { ...event, competitions: [competition] },
+        });
+      }
+      return { card: true, name: event.name, count: fights.length, items: [], fights };
+    }
   },
   outputSchema: gameOddsOutput,
   // Event identity (start time, home/away team IDs and abbreviations) is not
   // in the odds document; one small cached core-API event fetch supplies it.
-  context: async ({ sport, league, eventId }) =>
-    fetchJson(`${BASE.core}/${sport}/leagues/${league}/events/${eventId}`),
+  context: async ({ sport, league, eventId }) => {
+    try {
+      return await fetchJson(`${BASE.core}/${sport}/leagues/${league}/events/${eventId}`);
+    } catch (err) {
+      if (!(err instanceof UpstreamError && err.status === 404)) throw err;
+      if (sport !== "mma") throw err;
+      const found = await findCardForCompetition(sport, league, eventId);
+      return found?.event;
+    }
+  },
   transform: transformGameOdds,
 });
 

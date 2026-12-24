@@ -30,6 +30,45 @@ export const fixtureState = {
 
 const MARKET_FIXTURES = join(FIXTURES, "markets");
 
+const KALSHI_SERIES: Record<string, string> = {
+  KXPGATOUR: "kalshi-pga-winner.json",
+  KXPGATOP5: "kalshi-pga-winner.json",
+  KXTGLMATCH: "kalshi-tgl-match.json",
+  KXBOXING: "kalshi-boxing-winner.json",
+  KXBOXINGMOV: "kalshi-boxing-mov.json",
+  KXBOXINGDISTANCE: "kalshi-boxing-distance.json",
+  KXBOXINGROUNDS: "kalshi-boxing-rounds.json",
+  KXBOXINGVICROUND: "kalshi-boxing-vicround.json",
+  KXUFCFIGHT: "kalshi-ufc-fight.json",
+  KXUFCMOV: "kalshi-ufc-mov.json",
+  KXUFCMOF: "kalshi-ufc-mof.json",
+  KXUFCDISTANCE: "kalshi-ufc-distance.json",
+  KXMMAFIGHT: "kalshi-pfl-fight.json",
+};
+
+const GAMMA_SERIES: Record<string, string> = {
+  "10976": "gamma-golf-pga-events.json",
+  "12421": "gamma-liv-events.json",
+  "12578": "gamma-boxing-events.json",
+  "38": "gamma-ufc-events.json",
+};
+
+const GAMMA_SLUGS: Record<string, string> = {
+  "boxing-paul-doumbe-2026-12-24": "gamma-boxing-paul.json",
+  "ufc-cha1-die4-2026-12-12": "gamma-ufc-oliveira.json",
+  "2027-masters-tournament-winner": "gamma-golf-farmers.json",
+  "2027-masters-tournament-top5": "gamma-golf-farmers.json",
+  "2026-farmers-insurance-open-winner": "gamma-golf-farmers.json",
+};
+
+const US_SERIES: Record<string, string> = {
+  "75": "us-boxing-events.json",
+  "8": "us-ufc-events.json",
+  "498": "us-pfl-events.json",
+  "1249": "us-tgl-events.json",
+  "14": "us-golf-masters.json",
+};
+
 function firstExisting(paths: string[]): string | undefined {
   return paths.find((file) => existsSync(file));
 }
@@ -41,6 +80,8 @@ function marketFixture(url: URL): { status: number; file?: string } | undefined 
     if (url.pathname.endsWith("/orderbook")) return { status: 200, file: join(MARKET_FIXTURES, "kalshi-nfl-orderbook.json") };
     if (url.pathname.endsWith("/markets")) {
       const series = url.searchParams.get("series_ticker") ?? "";
+      const field = KALSHI_SERIES[series];
+      if (field) return { status: 200, file: join(MARKET_FIXTURES, field) };
       const nfl = series.startsWith("KXNFL") || series === "";
       const file = nfl
         ? firstExisting([
@@ -53,7 +94,11 @@ function marketFixture(url: URL): { status: number; file?: string } | undefined 
     return { status: 404 };
   }
   if (host === "gamma-api.polymarket.com") {
-    if (url.pathname.includes("/events/slug/")) return { status: 404 };
+    if (url.pathname.includes("/events/slug/")) {
+      const slug = decodeURIComponent(url.pathname.split("/events/slug/")[1] ?? "");
+      const file = GAMMA_SLUGS[slug];
+      return file ? { status: 200, file: join(MARKET_FIXTURES, file) } : { status: 404 };
+    }
     if (url.pathname.endsWith("/markets")) {
       const slug = url.searchParams.get("slug") ?? "";
       const file =
@@ -64,6 +109,7 @@ function marketFixture(url: URL): { status: number; file?: string } | undefined 
     }
     if (url.pathname.endsWith("/events")) {
       const series = url.searchParams.get("series_id") ?? "";
+      if (GAMMA_SERIES[series]) return { status: 200, file: join(MARKET_FIXTURES, GAMMA_SERIES[series]) };
       const nfl = series === "12185" || series === "";
       const file = nfl
         ? firstExisting([
@@ -80,11 +126,20 @@ function marketFixture(url: URL): { status: number; file?: string } | undefined 
   }
   if (host === "gateway.polymarket.us") {
     if (url.pathname.endsWith("/bbo")) {
+      if (url.pathname.includes("boxing")) return { status: 200, file: join(MARKET_FIXTURES, "us-boxing-bbo.json") };
+      if (url.pathname.includes("/tgl") || url.pathname.includes("aec-tgl")) return { status: 200, file: join(MARKET_FIXTURES, "us-tgl-bbo.json") };
+      if (url.pathname.includes("ufc")) return { status: 200, file: join(MARKET_FIXTURES, "us-ufc-bbo.json") };
       const nfl = url.pathname.includes("/nfl") || url.pathname.includes("aec-nfl");
       const file = nfl
         ? firstExisting([join(FIXTURES, "nfl", "polymarket-us.json"), join(MARKET_FIXTURES, "polymarket-us-bbo.json")])
         : join(MARKET_FIXTURES, "polymarket-us-bbo.json");
       return { status: 200, file };
+    }
+    if (url.pathname.endsWith("/sports")) return { status: 200, file: join(MARKET_FIXTURES, "us-sports.json") };
+    if (url.pathname.endsWith("/events")) {
+      const series = url.searchParams.get("series_id") ?? url.searchParams.get("seriesId") ?? "";
+      const file = US_SERIES[series];
+      return file ? { status: 200, file: join(MARKET_FIXTURES, file) } : { status: 404 };
     }
     return { status: 404 };
   }
@@ -104,10 +159,24 @@ function fixtureFor(url: URL): string | undefined {
     }
     return join(FIXTURES, league, "summary.json");
   }
-  if (/\/competitions\/\d+\/odds$/.test(p)) return join(FIXTURES, league, "odds.json");
+  if (/\/competitions\/\d+\/odds$/.test(p)) {
+    const id = p.match(/\/competitions\/(\d+)\/odds$/)?.[1];
+    const specific = id ? join(FIXTURES, league, `odds-${id}.json`) : undefined;
+    if (specific && existsSync(specific)) return specific;
+    return join(FIXTURES, league, "odds.json");
+  }
   if (/\/competitions\/\d+\/plays$/.test(p)) return join(FIXTURES, league, "plays.json");
   if (/\/competitions\/\d+\/probabilities$/.test(p)) return join(FIXTURES, league, "probabilities.json");
-  if (/\/leagues\/[^/]+\/events\/\d+$/.test(p)) return fixtureState.failEvents ? undefined : join(FIXTURES, league, "event.json");
+  if (/\/leagues\/[^/]+\/events\/\d+$/.test(p)) {
+    if (fixtureState.failEvents) return undefined;
+    const id = p.match(/\/events\/(\d+)$/)?.[1];
+    const eventFile = join(FIXTURES, league, "event.json");
+    if (league === "ufc" && id && existsSync(eventFile)) {
+      const event = JSON.parse(readFileSync(eventFile, "utf8")) as { id?: unknown };
+      if (String(event.id ?? "") !== id) return undefined;
+    }
+    return eventFile;
+  }
   if (/\/teams\/[^/]+\/injuries$/.test(p)) return undefined;
   if (p.endsWith("/injuries")) return fixtureState.failInjuries ? undefined : join(FIXTURES, league, "injuries.json");
   if (p.endsWith("/gamelog")) return join(FIXTURES, league, "gamelog.json");
