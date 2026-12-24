@@ -1,0 +1,40 @@
+[
+  {
+    "slug": "tgl-jup-la-2026-12-27",
+    "title": "TGL: Jupiter Links Golf Club vs. Los Angeles Golf Club",
+    "eventDate": null,
+    "startTime": "2026-12-27T20:00:00Z",
+    "usId": null,
+    "closed": false,
+    "active": true,
+    "teams": null
+  },
+  {
+    "slug": "tgl-bos-mot-2026-12-27",
+    "title": "TGL: Boston Common Golf vs. Motor City Golf Club",
+    "eventDate": null,
+    "startTime": "2026-12-27T18:00:00Z",
+    "usId": null,
+    "closed": false,
+    "active": true,
+    "teams": null
+  },
+  {
+    "slug": "2027-masters-tournament-winner",
+    "title": "PGA Tour: Masters Tournament Winner",
+    "eventDate": "2027-04-08",
+    "startTime": "2027-04-08T04:00:00Z",
+    "closed": false,
+    "active": true,
+    "teams": null
+  },
+  {
+    "slug": "liv-golf-riyadh-winner",
+    "title": "LIV Golf Riyadh Winner",
+    "eventDate": "2026-02-06",
+    "startTime": "2026-02-06T00:00:00Z",
+    "closed": false,
+    "active": true,
+    "teams": null
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "events": [
+    {
+      "slug": "tgl-jup-la-2026-12-27",
+      "title": "Jupiter Links Golf Club vs Los Angeles Golf Club",
+      "startDate": "2026-12-27T20:00:00Z",
+      "endDate": "2026-12-28T04:59:00Z",
+      "closed": false,
+      "active": true,
+      "markets": [
+        {
+          "slug": "aec-tgl-jup-la-2026-12-27-jup-la",
+          "question": "Jupiter Links Golf Club vs Los Angeles Golf Club",
+          "marketType": "moneyline",
+          "sportsMarketType": "golf_match_winner",
+          "outcomes": "[\"Jupiter Links Golf Club\",\"Los Angeles Golf Club\"]",
+          "outcomePrices": "[\"0.2900\",\"0.4400\"]",
+          "title": "Jupiter Links Golf Club vs Los Angeles Golf Club"
+        }
+      ]
+    },
+    {
+      "slug": "tgl-bos-mot-2026-12-27",
+      "title": "Boston Common Golf vs Motor City Golf Club",
+      "startDate": "2026-12-27T18:00:00Z",
+      "endDate": "2026-12-28T04:59:00Z",
+      "closed": false,
+      "active": true,
+      "markets": [
+        {
+          "slug": "aec-tgl-bos-mot-2026-12-27-bos-mot",
+          "question": "Boston Common Golf vs Motor City Golf Club",
+          "marketType": "moneyline",
+          "sportsMarketType": "golf_match_winner",
+          "outcomes": "[\"Boston Common Golf\",\"Motor City Golf Club\"]",
+          "outcomePrices": "[\"0.4400\",\"0.5600\"]",
+          "title": "Boston Common Golf vs Motor City Golf Club"
+        }
+      ]
+    }
+  ]
+}

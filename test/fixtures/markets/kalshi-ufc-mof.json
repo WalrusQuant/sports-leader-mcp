@@ -1,0 +1,53 @@
+{
+  "markets": [
+    {
+      "ticker": "KXUFCMOF-26DEC12OLILOP-SUB",
+      "event_ticker": "KXUFCMOF-26DEC12OLILOP",
+      "title": "Fight ends by Submission?",
+      "yes_sub_title": "Submission",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.0100",
+      "status": "finalized"
+    },
+    {
+      "ticker": "KXUFCMOF-26DEC12OLILOP-KOTKODQ",
+      "event_ticker": "KXUFCMOF-26DEC12OLILOP",
+      "title": "Fight ends by KO/TKO/DQ?",
+      "yes_sub_title": "KO/TKO/DQ",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.9900",
+      "status": "finalized"
+    },
+    {
+      "ticker": "KXUFCMOF-26DEC12OLILOP-DRAW",
+      "event_ticker": "KXUFCMOF-26DEC12OLILOP",
+      "title": "Fight ends in a draw/no contest",
+      "yes_sub_title": "Draw/No Contest",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.0100",
+      "status": "finalized"
+    },
+    {
+      "ticker": "KXUFCMOF-26DEC12OLILOP-DEC",
+      "event_ticker": "KXUFCMOF-26DEC12OLILOP",
+      "title": "Fight ends by Decision?",
+      "yes_sub_title": "Decision",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.0100",
+      "status": "finalized"
+    }
+  ],
+  "cursor": ""
+}

@@ -1,0 +1,77 @@
+{
+  "markets": [
+    {
+      "ticker": "KXPGATOUR-MAST27-JSPI",
+      "event_ticker": "KXPGATOUR-MAST27",
+      "title": "Masters Tournament: Jordan Spieth wins",
+      "yes_sub_title": "Jordan Spieth",
+      "yes_bid_dollars": "0.0100",
+      "yes_ask_dollars": "0.0110",
+      "no_bid_dollars": "0.9890",
+      "no_ask_dollars": "0.9900",
+      "last_price_dollars": "0.0120",
+      "status": "active"
+    },
+    {
+      "ticker": "KXPGATOUR-MAST27-XSCH",
+      "event_ticker": "KXPGATOUR-MAST27",
+      "title": "Masters Tournament: Xander Schauffele wins",
+      "yes_sub_title": "Xander Schauffele",
+      "yes_bid_dollars": "0.0340",
+      "yes_ask_dollars": "0.0350",
+      "no_bid_dollars": "0.9650",
+      "no_ask_dollars": "0.9660",
+      "last_price_dollars": "0.0350",
+      "status": "active"
+    },
+    {
+      "ticker": "KXPGATOUR-MAST27-WCLA",
+      "event_ticker": "KXPGATOUR-MAST27",
+      "title": "Masters Tournament: Wyndham Clark wins",
+      "yes_sub_title": "Wyndham Clark",
+      "yes_bid_dollars": "0.0170",
+      "yes_ask_dollars": "0.0180",
+      "no_bid_dollars": "0.9820",
+      "no_ask_dollars": "0.9830",
+      "last_price_dollars": "0.0190",
+      "status": "active"
+    },
+    {
+      "ticker": "KXPGATOUR-MAST27-VHOV",
+      "event_ticker": "KXPGATOUR-MAST27",
+      "title": "Masters Tournament: Viktor Hovland wins",
+      "yes_sub_title": "Viktor Hovland",
+      "yes_bid_dollars": "0.0180",
+      "yes_ask_dollars": "0.0200",
+      "no_bid_dollars": "0.9800",
+      "no_ask_dollars": "0.9820",
+      "last_price_dollars": "0.0200",
+      "status": "active"
+    },
+    {
+      "ticker": "KXPGATOUR-MAST27-TWOO",
+      "event_ticker": "KXPGATOUR-MAST27",
+      "title": "Masters Tournament: Tiger Woods wins",
+      "yes_sub_title": "Tiger Woods",
+      "yes_bid_dollars": "0.0160",
+      "yes_ask_dollars": "0.0180",
+      "no_bid_dollars": "0.9820",
+      "no_ask_dollars": "0.9840",
+      "last_price_dollars": "0.0180",
+      "status": "active"
+    },
+    {
+      "ticker": "KXPGATOUR-MAST27-TKIM",
+      "event_ticker": "KXPGATOUR-MAST27",
+      "title": "Masters Tournament: Tom Kim wins",
+      "yes_sub_title": "Tom Kim",
+      "yes_bid_dollars": "0.0090",
+      "yes_ask_dollars": "0.0100",
+      "no_bid_dollars": "0.9900",
+      "no_ask_dollars": "0.9910",
+      "last_price_dollars": "0.0090",
+      "status": "active"
+    }
+  ],
+  "cursor": ""
+}

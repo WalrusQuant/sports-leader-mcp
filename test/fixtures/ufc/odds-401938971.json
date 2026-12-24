@@ -1,0 +1,26 @@
+{
+  "count": 1,
+  "items": [
+    {
+      "provider": {
+        "id": "100",
+        "name": "DraftKings"
+      },
+      "details": "S. Dyer -285",
+      "homeAthleteOdds": {
+        "favorite": false,
+        "moneyLine": 230,
+        "athlete": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/3115931?lang=en&region=us"
+        }
+      },
+      "awayAthleteOdds": {
+        "favorite": true,
+        "moneyLine": -285,
+        "athlete": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5157674?lang=en&region=us"
+        }
+      }
+    }
+  ]
+}

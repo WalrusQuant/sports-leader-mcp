@@ -1,0 +1,90 @@
+{
+  "events": [
+    {
+      "id": "600061401",
+      "date": "2026-12-12T22:00Z",
+      "name": "UFC 335: Oliveira vs. Lopes",
+      "shortName": "UFC 335",
+      "competitions": [
+        {
+          "id": "401936140",
+          "date": "2026-12-12T22:00Z",
+          "competitors": [
+            {
+              "id": "5310567",
+              "order": 1,
+              "homeAway": null,
+              "athlete": {
+                "displayName": "Roque Concei\u00e7\u00e3o",
+                "shortName": "R. Concei\u00e7\u00e3o",
+                "fullName": "Roque Concei\u00e7\u00e3o"
+              }
+            },
+            {
+              "id": "5399264",
+              "order": 2,
+              "homeAway": null,
+              "athlete": {
+                "displayName": "Nilson Rojas",
+                "shortName": "N. Rojas",
+                "fullName": "Nilson Rojas"
+              }
+            }
+          ]
+        },
+        {
+          "id": "401938971",
+          "date": "2026-12-12T22:00Z",
+          "competitors": [
+            {
+              "id": "3115931",
+              "order": 1,
+              "homeAway": null,
+              "athlete": {
+                "displayName": "Angela Hill",
+                "shortName": "A. Hill",
+                "fullName": "Angela Hill"
+              }
+            },
+            {
+              "id": "5157674",
+              "order": 2,
+              "homeAway": null,
+              "athlete": {
+                "displayName": "Shanelle Dyer",
+                "shortName": "S. Dyer",
+                "fullName": "Shanelle Dyer"
+              }
+            }
+          ]
+        },
+        {
+          "id": "401936200",
+          "date": "2026-12-12T22:00Z",
+          "competitors": [
+            {
+              "id": "1",
+              "order": 1,
+              "homeAway": null,
+              "athlete": {
+                "displayName": "Charles Oliveira",
+                "shortName": "C. Oliveira",
+                "fullName": "Charles Oliveira"
+              }
+            },
+            {
+              "id": "2",
+              "order": 2,
+              "homeAway": null,
+              "athlete": {
+                "displayName": "Diego Lopes",
+                "shortName": "D. Lopes",
+                "fullName": "Diego Lopes"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

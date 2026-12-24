@@ -49,6 +49,24 @@ function route(url: URL): { status: number; body: unknown } {
     if (series === "10346") return { status: 200, body: read("gamma-nhl-null-us.json") };
     return { status: 200, body: [] };
   }
+  if (host === "gamma-api.polymarket.com" && url.pathname.includes("/events/slug/")) {
+    const slug = decodeURIComponent(url.pathname.split("/events/slug/")[1] ?? "");
+    return {
+      status: 200,
+      body: {
+        slug,
+        markets: [
+          {
+            slug,
+            sportsMarketType: "totals",
+            outcomes: "[\"Over\",\"Under\"]",
+            outcomePrices: "[\"0.48\",\"0.52\"]",
+            closed: false,
+          },
+        ],
+      },
+    };
+  }
   if (host === "gamma-api.polymarket.com" && url.pathname.endsWith("/markets")) {
     return {
       status: 200,
@@ -262,6 +280,18 @@ describe("market bug regressions", { concurrency: false }, () => {
     const slugs = (global?.events as Array<{ slug: string }>).map((event) => event.slug);
     assert.deepEqual(slugs.sort(), ["nba-por-min-2026-11-17", "nba-uta-lac-2026-11-17"]);
     assert.equal(new Set(slugs).size, slugs.length);
+
+    const totals = await getPolymarketMarkets({ league: "nba", date: "20261117", marketType: "totals", venue: "polymarket" });
+    const totalsVenue = (totals.venues as Array<Record<string, unknown>>).find((venue) => venue.venue === "polymarket");
+    const totalsMarkets = ((totalsVenue?.events as Array<{ markets?: Array<{ sportsMarketType?: string }> }>)[0]?.markets ?? []);
+    assert.equal(totals.marketType, "totals");
+    assert.equal(totalsMarkets.some((market) => market.sportsMarketType === "totals"), true);
+
+    const rounds = await getPolymarketMarkets({ league: "nba", date: "20261117", marketType: "rounds", venue: "polymarket" });
+    const roundsVenue = (rounds.venues as Array<Record<string, unknown>>).find((venue) => venue.venue === "polymarket");
+    const roundsMarkets = ((roundsVenue?.events as Array<{ markets?: Array<{ sportsMarketType?: string }> }>) ?? []).flatMap((event) => event.markets ?? []);
+    assert.equal(rounds.marketType, "rounds");
+    assert.equal(roundsMarkets.some((market) => market.sportsMarketType === "totals"), false);
   });
 
   test("team filters are exact codes and names, including nicknames, not substrings", async () => {

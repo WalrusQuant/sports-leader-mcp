@@ -177,6 +177,7 @@ export const gameSummaryOutput = withEnvelope({
 const teamRefSchema = obj({
   id: z.string().nullable(),
   abbrev: z.string().nullable(),
+  name: optStr,
 });
 
 export const gameOddsOutput = withEnvelope({
@@ -188,6 +189,8 @@ export const gameOddsOutput = withEnvelope({
   spreadConvention: str,
   noVigMethod: str,
   count: z.number().optional(),
+  name: optStr,
+  fights: z.array(z.unknown()).optional(),
   odds: z.array(
     normalizedMarketSchema
       .omit({ provider: true })
@@ -467,7 +470,7 @@ const predictionVenue = obj({
 
 export const kalshiMarketsOutput = withEnvelope({
   league: str,
-  market: z.enum(["winner", "spread", "total"]),
+  market: str,
   fetchedAt: str,
   averaged: z.literal(false),
   pricesNote: optStr,

@@ -17,6 +17,7 @@ import {
   seedTeamCodes,
   supportedLeagueList,
 } from "./aliases.js";
+import { fieldLeague, getFieldKalshiMarkets, getFieldMarketOdds, getFieldPolymarketMarkets } from "./field.js";
 import { marketFetch } from "./http.js";
 import {
   type EspnSide,
@@ -471,11 +472,12 @@ export async function getKalshiMarkets(args: {
   league: string;
   date?: string;
   team?: string;
-  market?: "winner" | "spread" | "total";
+  market?: string;
   includeBook?: boolean;
 }): Promise<Record<string, unknown>> {
   const league = requireLeague(args.league);
-  const market = args.market ?? "winner";
+  if (fieldLeague(league)) return getFieldKalshiMarkets({ ...args, league });
+  const market = (args.market ?? "winner") as "winner" | "spread" | "total";
   const fetchedAt = new Date().toISOString();
   const series = league.kalshi[market];
   if (!series) {
@@ -906,6 +908,7 @@ export async function getPolymarketMarkets(args: {
   includeBook?: boolean;
 }): Promise<Record<string, unknown>> {
   const league = requireLeague(args.league);
+  if (fieldLeague(league)) return getFieldPolymarketMarkets({ ...args, league });
   const market = normalizeMarketType(args.marketType);
   const wanted = polymarketVenues(args.venue ?? "both");
   const fetchedAt = new Date().toISOString();
@@ -959,6 +962,7 @@ export async function getMarketOdds(args: {
   venue?: OddsVenueChoice;
 }): Promise<Record<string, unknown>> {
   const league = requireLeague(args.league);
+  if (fieldLeague(league)) return getFieldMarketOdds({ ...args, league });
   const { game, matchedBy } = await loadEspnGame(args);
   const wanted = oddsVenues(args.venue ?? "all");
   const fetchedAt = new Date().toISOString();

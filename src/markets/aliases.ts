@@ -88,14 +88,22 @@ export const ALIASES: Record<string, Record<string, CodeAlias>> = {
   },
 };
 
+export type MarketKind = "team" | "fight" | "golf" | "tgl";
+
 export interface LeagueMarketConfig {
   sport: string;
   league: string;
-  /** Gamma `/sports` series id. Fixed so we never download a catalog at runtime. */
+  /** team is the default. fight, golf, and tgl match on names, not team codes. */
+  kind?: MarketKind;
+  /** Gamma `/sports` series id. Fixed so we never download a catalog at runtime. Empty when Gamma has no series. */
   gammaSeriesId: string;
+  /** Gamma tag id used when the league has no series. TGL matches are tagged golf and use `tgl-` slugs. */
+  gammaTagId?: string;
   /** Gamma sport code used in slugs (`cfb`, not `college-football`). */
   gammaSport: string;
-  kalshi: { winner: string; spread?: string; total?: string };
+  /** Polymarket US series id, when listing does not go through a Gamma usId. */
+  usSeriesId?: string;
+  kalshi: { winner: string; spread?: string; total?: string; [market: string]: string | undefined };
 }
 
 /**
@@ -153,6 +161,90 @@ export const LEAGUES: Record<string, LeagueMarketConfig> = {
     gammaSport: "cwbb",
     kalshi: { winner: "KXNCAAWBGAME" },
   },
+  pga: {
+    sport: "golf",
+    league: "pga",
+    kind: "golf",
+    gammaSeriesId: "10976",
+    gammaSport: "pga",
+    kalshi: {
+      winner: "KXPGATOUR",
+      top5: "KXPGATOP5",
+      top10: "KXPGATOP10",
+      top20: "KXPGATOP20",
+      top40: "KXPGATOP40",
+      make_cut: "KXPGAMAKECUT",
+      round_leader: "KXPGAR1LEAD",
+      h2h: "KXPGAH2H",
+      "3ball": "KXPGA3BALL",
+    },
+  },
+  lpga: {
+    sport: "golf",
+    league: "lpga",
+    kind: "golf",
+    gammaSeriesId: "12419",
+    gammaSport: "lpga",
+    kalshi: { winner: "KXLPGATOUR" },
+  },
+  "dp-world-tour": {
+    sport: "golf",
+    league: "dp-world-tour",
+    kind: "golf",
+    gammaSeriesId: "12420",
+    gammaSport: "dpwt",
+    kalshi: { winner: "KXDPWORLDTOUR" },
+  },
+  tgl: {
+    sport: "golf",
+    league: "tgl",
+    kind: "tgl",
+    gammaSeriesId: "",
+    gammaTagId: "100219",
+    gammaSport: "tgl",
+    usSeriesId: "1249",
+    kalshi: { winner: "KXTGLMATCH" },
+  },
+  boxing: {
+    sport: "boxing",
+    league: "boxing",
+    kind: "fight",
+    gammaSeriesId: "12578",
+    gammaSport: "boxing",
+    usSeriesId: "75",
+    kalshi: {
+      winner: "KXBOXING",
+      method_of_victory: "KXBOXINGMOV",
+      go_the_distance: "KXBOXINGDISTANCE",
+      rounds: "KXBOXINGROUNDS",
+      round_of_victory: "KXBOXINGVICROUND",
+    },
+  },
+  ufc: {
+    sport: "mma",
+    league: "ufc",
+    kind: "fight",
+    gammaSeriesId: "38",
+    gammaSport: "ufc",
+    usSeriesId: "8",
+    kalshi: {
+      winner: "KXUFCFIGHT",
+      method_of_victory: "KXUFCMOV",
+      method_of_finish: "KXUFCMOF",
+      go_the_distance: "KXUFCDISTANCE",
+      rounds: "KXUFCROUNDS",
+      round_of_victory: "KXUFCVICROUND",
+    },
+  },
+  pfl: {
+    sport: "mma",
+    league: "pfl",
+    kind: "fight",
+    gammaSeriesId: "",
+    gammaSport: "pfl",
+    usSeriesId: "498",
+    kalshi: { winner: "KXMMAFIGHT" },
+  },
 };
 
 const LEAGUE_INPUT: Record<string, string> = {
@@ -171,11 +263,39 @@ const LEAGUE_INPUT: Record<string, string> = {
   ncaaw: "womens-college-basketball",
   ncaawb: "womens-college-basketball",
   "womens-college-basketball": "womens-college-basketball",
+  pga: "pga",
+  "pga-tour": "pga",
+  golf: "pga",
+  lpga: "lpga",
+  "dp-world-tour": "dp-world-tour",
+  dpwt: "dp-world-tour",
+  "dp-world": "dp-world-tour",
+  tgl: "tgl",
+  boxing: "boxing",
+  ufc: "ufc",
+  mma: "ufc",
+  pfl: "pfl",
 };
+
+/** LIV is intentionally absent. Golf series 12421 and Kalshi KXLIVTOUR are not served. */
+export const EXCLUDED_GOLF_SERIES = ["12421", "KXLIVTOUR"] as const;
 
 export function resolveLeague(input: string): LeagueMarketConfig | undefined {
   const key = LEAGUE_INPUT[input.trim().toLowerCase()];
   return key ? LEAGUES[key] : undefined;
+}
+
+export function leagueKind(league: LeagueMarketConfig): MarketKind {
+  return league.kind ?? "team";
+}
+
+/** Kalshi series for one requested market. Round leaders are four PGA series. */
+export function kalshiSeriesFor(league: LeagueMarketConfig, market: string): string[] {
+  if (league.league === "pga" && market === "round_leader") {
+    return ["KXPGAR1LEAD", "KXPGAR2LEAD", "KXPGAR3LEAD", "KXPGAR4LEAD"];
+  }
+  const series = league.kalshi[market];
+  return series ? [series] : [];
 }
 
 export function supportedLeagueList(): string {

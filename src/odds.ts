@@ -5,6 +5,7 @@
  * ESPN ships betting markets in two shapes:
  *   - Core API (`sports.core.api.espn.com/.../odds`): `homeTeamOdds.moneyLine`
  *     as a number plus `current/open` blocks with `american` strings.
+ *     UFC fights use `homeAthleteOdds` / `awayAthleteOdds` instead of team odds.
  *   - Site API (scoreboard `competitions[].odds`, summary `pickcenter`):
  *     `moneyline.home.close.odds` strings, `pointSpread.home.close.line`.
  *
@@ -153,8 +154,8 @@ export interface NormalizeOptions {
 /** Normalize one ESPN odds record (core or site shape) into a NormalizedMarket. */
 export function normalizeMarket(item: unknown, opts: NormalizeOptions = {}): NormalizedMarket {
   const it = d(item);
-  const home = d(it.homeTeamOdds);
-  const away = d(it.awayTeamOdds);
+  const home = Object.keys(d(it.homeTeamOdds)).length ? d(it.homeTeamOdds) : d(it.homeAthleteOdds);
+  const away = Object.keys(d(it.awayTeamOdds)).length ? d(it.awayTeamOdds) : d(it.awayAthleteOdds);
   const ml = d(it.moneyline);
   const ps = d(it.pointSpread);
   const total = d(it.total);

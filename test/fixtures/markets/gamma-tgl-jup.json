@@ -1,0 +1,20 @@
+{
+  "slug": "tgl-jup-la-2026-12-27",
+  "title": "TGL: Jupiter Links Golf Club vs. Los Angeles Golf Club",
+  "eventDate": null,
+  "startTime": "2026-12-27T20:00:00Z",
+  "closed": false,
+  "teams": null,
+  "markets": [
+    {
+      "slug": "tgl-jup-la-2026-12-27",
+      "question": "TGL: Jupiter Links Golf Club vs. Los Angeles Golf Club",
+      "sportsMarketType": null,
+      "closed": false,
+      "outcomes": "[\"Jupiter Links Golf Club\", \"Los Angeles Golf Club\"]",
+      "outcomePrices": "[\"0.595\", \"0.405\"]",
+      "clobTokenIds": "[\"1\", \"2\"]",
+      "groupItemTitle": null
+    }
+  ]
+}

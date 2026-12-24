@@ -217,14 +217,71 @@ export function decodeGammaStringList(value: unknown): string[] {
   return [];
 }
 
-export function normalizeMarketType(input?: string): { key: "winner" | "spread" | "total" | "other"; gamma: string } {
+export function normalizeMarketType(input?: string): { key: string; gamma: string } {
   const value = (input ?? "moneyline").trim().toLowerCase().replace(/[\s-]+/g, "_");
   if (value === "winner" || value === "moneyline" || value === "ml" || value === "h2h") {
     return { key: "winner", gamma: "moneyline" };
   }
   if (value === "spread" || value === "spreads") return { key: "spread", gamma: "spreads" };
   if (value === "total" || value === "totals") return { key: "total", gamma: "totals" };
+  if (value === "rounds") return { key: "rounds", gamma: "rounds" };
+  if (value === "3ball" || value === "3_ball" || value === "three_ball") return { key: "3ball", gamma: "3ball" };
+  if (value === "top5" || value === "top_5") return { key: "top5", gamma: "top5" };
+  if (value === "top10" || value === "top_10") return { key: "top10", gamma: "top10" };
+  if (value === "top20" || value === "top_20") return { key: "top20", gamma: "top20" };
+  if (value === "top40" || value === "top_40") return { key: "top40", gamma: "top40" };
+  if (value === "make_cut" || value === "cut" || value === "makecut") return { key: "make_cut", gamma: "make_cut" };
+  if (value === "round_leader" || value === "round_leaders" || value === "leader") {
+    return { key: "round_leader", gamma: "round_leader" };
+  }
+  if (value === "method_of_victory" || value === "mov" || value === "ufc_method_of_victory") {
+    return { key: "method_of_victory", gamma: "ufc_method_of_victory" };
+  }
+  if (value === "method_of_finish" || value === "mof" || value === "ufc_method_of_finish") {
+    return { key: "method_of_finish", gamma: "ufc_method_of_finish" };
+  }
+  if (value === "go_the_distance" || value === "distance" || value === "ufc_go_the_distance") {
+    return { key: "go_the_distance", gamma: "ufc_go_the_distance" };
+  }
+  if (value === "round_of_victory" || value === "vicround" || value === "ufc_round_of_victory") {
+    return { key: "round_of_victory", gamma: "ufc_round_of_victory" };
+  }
   return { key: "other", gamma: value };
+}
+
+export interface ParsedFightTicker {
+  series: string;
+  scheduledDate: string;
+  blob: string;
+}
+
+/** `KXBOXING-26DEC24PAULDOUMBE` -> series, date, concatenated fighter codes. */
+export function parseFightEventTicker(eventTicker: string): ParsedFightTicker | null {
+  const match = eventTicker.match(/^([A-Z0-9]+)-(\d{2})([A-Z]{3})(\d{2})([A-Z0-9]+)$/);
+  if (!match) return null;
+  const month = MONTHS[match[3] ?? ""];
+  if (!month) return null;
+  return {
+    series: match[1] ?? "",
+    scheduledDate: `20${match[2]}-${month}-${match[4]}`,
+    blob: match[5] ?? "",
+  };
+}
+
+/** Golf outrights are `KXPGATOUR-MAST27`. There is no calendar date in the ticker. */
+export function parseGolfEventTicker(eventTicker: string): { series: string; tournament: string } | null {
+  const match = eventTicker.match(/^([A-Z0-9]+)-([A-Z0-9]+)$/);
+  if (!match) return null;
+  return { series: match[1] ?? "", tournament: match[2] ?? "" };
+}
+
+/**
+ * Split a concatenated fighter or club blob using the outcome codes on the
+ * event. Longer codes win, so a short code is not taken from the middle.
+ */
+export function splitNameBlob(blob: string, codes: readonly string[]): { left: string; right: string } | null {
+  const split = splitTeamBlob(blob, codes);
+  return split ? { left: split.away, right: split.home } : null;
 }
 
 export type OddsVenue = "kalshi" | "polymarket" | "polymarket_us";

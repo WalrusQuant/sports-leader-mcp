@@ -1,0 +1,48 @@
+{
+  "marketData": {
+    "marketSlug": "aec-boxing-jakpau-ceddou-2026-12-25",
+    "currentPx": {
+      "value": "0.7550",
+      "currency": "USD"
+    },
+    "lastTradePx": {
+      "value": "0.7600",
+      "currency": "USD"
+    },
+    "settlementPx": null,
+    "sharesTraded": "970209.8900",
+    "openInterest": "688013.2600",
+    "bestAsk": {
+      "value": "0.7600",
+      "currency": "USD"
+    },
+    "bestBid": {
+      "value": "0.7500",
+      "currency": "USD"
+    },
+    "askDepth": 18,
+    "bidDepth": 62,
+    "lastPriceSample": {
+      "longPx": {
+        "value": "0.7600",
+        "currency": "USD"
+      },
+      "shortPx": {
+        "value": "0.24",
+        "currency": "USD"
+      },
+      "ts": "2026-12-24T21:47:38.440165905Z"
+    },
+    "longQuote": {
+      "value": "0.7600",
+      "currency": "USD"
+    },
+    "shortQuote": {
+      "value": "0.25",
+      "currency": "USD"
+    },
+    "state": "MARKET_STATE_OPEN",
+    "bidShares": "820000",
+    "askShares": "760000"
+  }
+}

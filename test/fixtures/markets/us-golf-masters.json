@@ -1,0 +1,54 @@
+{
+  "events": [
+    {
+      "slug": "masters-winner-2026-04-12",
+      "title": "Masters Tournament Champion",
+      "startDate": "2026-04-06T00:00:00Z",
+      "endDate": "2026-04-12T23:59:00Z",
+      "closed": false,
+      "active": true,
+      "markets": [
+        {
+          "slug": "tec-masters-winner-2026-04-12-aarrai",
+          "question": "2026 Masters Tournament Winner",
+          "marketType": "futures",
+          "sportsMarketType": "futures",
+          "outcomes": "[\"Yes\",\"No\"]",
+          "outcomePrices": "[\"0\",\"1\"]",
+          "title": "Aaron Rai",
+          "titleShort": "Aaron Rai"
+        },
+        {
+          "slug": "tec-masters-winner-2026-04-12-adasco",
+          "question": "2026 Masters Tournament Winner",
+          "marketType": "futures",
+          "sportsMarketType": "futures",
+          "outcomes": "[\"Yes\",\"No\"]",
+          "outcomePrices": "[\"0\",\"1\"]",
+          "title": "Adam Scott",
+          "titleShort": "Adam Scott"
+        },
+        {
+          "slug": "tec-masters-winner-2026-04-12-aksbha",
+          "question": "2026 Masters Tournament Winner",
+          "marketType": "futures",
+          "sportsMarketType": "futures",
+          "outcomes": "[\"No\",\"Yes\"]",
+          "outcomePrices": "[\"0\",\"1\"]",
+          "title": "Akshay Bhatia",
+          "titleShort": "Akshay Bhatia"
+        },
+        {
+          "slug": "tec-masters-winner-2026-04-12-aldpot",
+          "question": "2026 Masters Tournament Winner",
+          "marketType": "futures",
+          "sportsMarketType": "futures",
+          "outcomes": "[\"Yes\",\"No\"]",
+          "outcomePrices": "[\"0\",\"1\"]",
+          "title": "Aldrich Potgieter",
+          "titleShort": "Aldrich Potgieter"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "600061401",
+  "date": "2026-12-12T22:00Z",
+  "name": "UFC 335: Oliveira vs. Lopes",
+  "shortName": "UFC 335",
+  "competitions": [
+    {
+      "id": "401936140",
+      "date": "2026-12-12T22:00Z",
+      "competitors": [
+        {
+          "id": "5310567",
+          "order": 1,
+          "homeAway": null,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5310567?lang=en&region=us"
+          }
+        },
+        {
+          "id": "5399264",
+          "order": 2,
+          "homeAway": null,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5399264?lang=en&region=us"
+          }
+        }
+      ]
+    },
+    {
+      "id": "401938971",
+      "date": "2026-12-12T22:00Z",
+      "competitors": [
+        {
+          "id": "3115931",
+          "order": 1,
+          "homeAway": null,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/3115931?lang=en&region=us"
+          }
+        },
+        {
+          "id": "5157674",
+          "order": 2,
+          "homeAway": null,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/5157674?lang=en&region=us"
+          }
+        }
+      ]
+    },
+    {
+      "id": "401936200",
+      "date": "2026-12-12T22:00Z",
+      "competitors": [
+        {
+          "id": "1",
+          "order": 1,
+          "homeAway": null,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/1"
+          }
+        },
+        {
+          "id": "2",
+          "order": 2,
+          "homeAway": null,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/mma/athletes/2"
+          }
+        }
+      ]
+    }
+  ]
+}

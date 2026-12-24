@@ -1,0 +1,77 @@
+{
+  "markets": [
+    {
+      "ticker": "KXUFCMOV-26DEC12OLILOP-OLISUB",
+      "event_ticker": "KXUFCMOV-26DEC12OLILOP",
+      "title": "Charles Oliveira wins by Submission?",
+      "yes_sub_title": "Charles Oliveira by Submission",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.0100",
+      "status": "finalized"
+    },
+    {
+      "ticker": "KXUFCMOV-26DEC12OLILOP-OLIKOTKODQ",
+      "event_ticker": "KXUFCMOV-26DEC12OLILOP",
+      "title": "Charles Oliveira wins by KO/TKO/DQ?",
+      "yes_sub_title": "Charles Oliveira by KO/TKO/DQ",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.0100",
+      "status": "finalized"
+    },
+    {
+      "ticker": "KXUFCMOV-26DEC12OLILOP-OLIDEC",
+      "event_ticker": "KXUFCMOV-26DEC12OLILOP",
+      "title": "Charles Oliveira wins by Decision?",
+      "yes_sub_title": "Charles Oliveira by Decision",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.0100",
+      "status": "finalized"
+    },
+    {
+      "ticker": "KXUFCMOV-26DEC12OLILOP-LOPSUB",
+      "event_ticker": "KXUFCMOV-26DEC12OLILOP",
+      "title": "Diego Lopes wins by Submission?",
+      "yes_sub_title": "Diego Lopes by Submission",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.0100",
+      "status": "finalized"
+    },
+    {
+      "ticker": "KXUFCMOV-26DEC12OLILOP-LOPKOTKODQ",
+      "event_ticker": "KXUFCMOV-26DEC12OLILOP",
+      "title": "Diego Lopes wins by KO/TKO/DQ?",
+      "yes_sub_title": "Diego Lopes by KO/TKO/DQ",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.9900",
+      "status": "finalized"
+    },
+    {
+      "ticker": "KXUFCMOV-26DEC12OLILOP-LOPDEC",
+      "event_ticker": "KXUFCMOV-26DEC12OLILOP",
+      "title": "Diego Lopes wins by Decision?",
+      "yes_sub_title": "Diego Lopes by Decision",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.0100",
+      "status": "finalized"
+    }
+  ],
+  "cursor": ""
+}

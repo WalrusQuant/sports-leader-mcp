@@ -1,0 +1,53 @@
+{
+  "markets": [
+    {
+      "ticker": "KXUFCDISTANCE-26DEC12OLILOP-DIST",
+      "event_ticker": "KXUFCDISTANCE-26DEC12OLILOP",
+      "title": "Fight goes the distance?",
+      "yes_sub_title": "Fight goes the distance",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.0100",
+      "status": "finalized"
+    },
+    {
+      "ticker": "KXUFCDISTANCE-26DEC12PAVPER-DIST",
+      "event_ticker": "KXUFCDISTANCE-26DEC12PAVPER",
+      "title": "Fight goes the distance?",
+      "yes_sub_title": "Fight goes the distance",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.0100",
+      "status": "finalized"
+    },
+    {
+      "ticker": "KXUFCDISTANCE-26DEC12MORJOH-DIST",
+      "event_ticker": "KXUFCDISTANCE-26DEC12MORJOH",
+      "title": "Fight goes the distance?",
+      "yes_sub_title": "Fight goes the distance",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.9900",
+      "status": "finalized"
+    },
+    {
+      "ticker": "KXUFCDISTANCE-26DEC12PINEWE-DIST",
+      "event_ticker": "KXUFCDISTANCE-26DEC12PINEWE",
+      "title": "Fight goes the distance?",
+      "yes_sub_title": "Fight goes the distance",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.0100",
+      "status": "finalized"
+    }
+  ],
+  "cursor": ""
+}

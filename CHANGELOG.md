@@ -5,6 +5,16 @@ All notable changes to sports-leader-mcp. Dates are US Central.
 
 ## Unreleased
 
+### Added
+
+- Kalshi, Polymarket global, and Polymarket US listings for PGA Tour, LPGA, DP World Tour, and TGL, including golf outrights and PGA head-to-head and 3-ball markets. LIV series are excluded.
+- Boxing and MMA fight winners and props, matched on fighter names. UFC `get_market_odds` can start from an ESPN card or fight id. Boxing and PFL list by date and fighter because ESPN has no boxing feed.
+
+### Fixed
+
+- `get_game_odds` loads each UFC fight competition on a card and normalizes `homeAthleteOdds` and `awayAthleteOdds`.
+- Polymarket US golf includes PGA series with an empty image, including the 2027 Masters. Global TGL matches are read from the Gamma golf tag. Kalshi golf `team` filters keep the matching golfer. UFC `get_game_odds` returns fighter names. Boxing and golf `get_market_odds` no longer copy the search text into both sides.
+
 
 
 ## 0.10.1 — 2026-11-27
